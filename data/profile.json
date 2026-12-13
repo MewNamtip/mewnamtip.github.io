@@ -48,8 +48,17 @@
     "bg": "#ffffff",
     "ink": "#1f1a1c",
     "btn": "outline",
-    "font": "vibes"
+    "font": "parisienne"
   },
-  "links": [],
+  "links": [
+    {
+      "title": "💬 ติดต่องานรีวิว ทาง LINE",
+      "url": "https://line.me/ti/p/vnufyATFNJ"
+    },
+    {
+      "title": "✉️ namtip.ysr@gmail.com",
+      "url": "mailto:namtip.ysr@gmail.com"
+    }
+  ],
   "sign": "with love, Mew ✦"
 }
