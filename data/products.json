@@ -30,14 +30,54 @@
     "note": "สี 02 แอปปริคอต"
   },
   {
-    "category": "หน้า",
-    "name": "hince True Dimension Radiance Balm",
-    "image": "images/hince-balm-light.jpg",
-    "shopee": "https://s.shopee.co.th/5VXdZmSU7D",
-    "tiktok": "https://vt.tiktok.com/ZS9aJb3pfFchk-ARE3w/",
+    "category": "ตา",
+    "name": "Maybelline Hyper Sharp Extreme Liner อายไลเนอร์",
+    "image": "images/maybelline-hypersharp.jpg",
+    "shopee": "https://s.shopee.co.th/4qHwnHgXji",
+    "tiktok": "https://vt.tiktok.com/ZS9aJpGQJojBn-1Q5Bv/",
     "other_name": "",
     "other_url": "",
-    "note": "สี Light"
+    "note": "สีเข้มใช้กรีดอายไลเนอร์ สีอ่อนใช้เขียนคิ้ว คิ้วคมมาก"
+  },
+  {
+    "category": "ตา",
+    "name": "Maybelline Super Lock Brow Gel ที่ปัดคิ้ว",
+    "image": "images/maybelline-superlock.jpg",
+    "shopee": "https://s.shopee.co.th/gSNpkL0WR",
+    "tiktok": "https://vt.tiktok.com/ZS9aJp8casb6w-Q6D0e/",
+    "other_name": "TikTok Shop (เฉดใหม่)",
+    "other_url": "https://vt.tiktok.com/ZS9aJpVfLT2jm-VTMDf/",
+    "note": "จึ้งมาก ปัดแล้วคิ้วตั้ง"
+  },
+  {
+    "category": "หน้า",
+    "name": "Maybelline Super Stay Lumi-Matte รองพื้น",
+    "image": "images/maybelline-superstay.jpg",
+    "shopee": "https://s.shopee.co.th/2LaboM7TpD",
+    "tiktok": "https://vt.tiktok.com/ZS9aJgKYaqm5c-hlhX4/",
+    "other_name": "",
+    "other_url": "",
+    "note": "ราคาดีมาก งานผิวสวย เกือบเท่ารองพื้นตัวดัง"
+  },
+  {
+    "category": "หน้า",
+    "name": "Maybelline Fit Me คอนซีลเลอร์",
+    "image": "images/maybelline-fitme-concealer.jpg",
+    "shopee": "https://s.shopee.co.th/3B9io50DUK",
+    "tiktok": "https://vt.tiktok.com/ZS9aJpU1tVFFv-7uF9U/",
+    "other_name": "",
+    "other_url": "",
+    "note": "เนื้อดีมาก เกินราคาจริงๆ"
+  },
+  {
+    "category": "หน้า",
+    "name": "Maybelline Fit Me Matte & Poreless แป้งตลับ",
+    "image": "images/maybelline-fitme.jpg",
+    "shopee": "https://s.shopee.co.th/9V3mLQwZmb",
+    "tiktok": "https://vt.tiktok.com/ZS9aJgSHpWAMn-fezZn/",
+    "other_name": "",
+    "other_url": "",
+    "note": "เบอร์ 128 เบลนด์คอนทัวร์นัวมาก ไม่เป็นคราบ ที่สุดของแป้ง"
   },
   {
     "category": "หน้า",
@@ -51,12 +91,12 @@
   },
   {
     "category": "หน้า",
-    "name": "Maybelline Fit Me Matte & Poreless แป้งตลับ",
-    "image": "images/maybelline-fitme.jpg",
-    "shopee": "https://s.shopee.co.th/9V3mLQwZmb",
-    "tiktok": "https://vt.tiktok.com/ZS9aJgSHpWAMn-fezZn/",
+    "name": "hince True Dimension Radiance Balm",
+    "image": "images/hince-balm-light.jpg",
+    "shopee": "https://s.shopee.co.th/5VXdZmSU7D",
+    "tiktok": "https://vt.tiktok.com/ZS9aJb3pfFchk-ARE3w/",
     "other_name": "",
     "other_url": "",
-    "note": "เบอร์ 128 เบลนด์คอนทัวร์นัวมาก ไม่เป็นคราบ ที่สุดของแป้ง"
+    "note": "สี Light"
   }
 ]
