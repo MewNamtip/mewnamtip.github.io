@@ -484,7 +484,7 @@ const editLink = idx => {
   $("sbox").innerHTML = `
     <div class="shead"><h2 id="sTitle">${isNew ? "เพิ่มปุ่มลิงก์" : "แก้ปุ่มลิงก์"}</h2><button class="ico" id="sClose" aria-label="ปิด">✕</button></div>
     <label class="f">ข้อความบนปุ่ม<input id="lT" value="${esc(x.title)}" placeholder="เช่น ✨ คลิปรีวิวล่าสุด"></label>
-    <label class="f">ลิงก์<input id="lU" value="${esc(x.url)}" inputmode="url" placeholder="https://…"></label>
+    <label class="f">ลิงก์<input id="lU" value="${esc(x.url)}" inputmode="url" placeholder="https://… หรืออีเมล"></label>
     <div class="err" id="lErr"></div>
     <div class="confirm" id="lConf" hidden>ลบปุ่มนี้? <button class="btn danger" id="lYes">ลบเลย</button><button class="btn" id="lNo">ไม่ลบ</button></div>
     <div class="sfoot">${isNew ? "" : `<button class="btn danger" id="lDel">ลบ</button>`}<button class="btn pri" id="lOk">${isNew ? "เพิ่ม" : "ตกลง"}</button></div>`;
@@ -492,8 +492,9 @@ const editLink = idx => {
   $("lOk").addEventListener("click", () => {
     const t = $("lT").value.trim(), u = $("lU").value.trim();
     if (!t) { $("lErr").textContent = "ใส่ข้อความบนปุ่มก่อนนะ"; return; }
-    if (!/^https?:\/\//i.test(u)) { $("lErr").textContent = "ลิงก์ต้องขึ้นต้นด้วย https://"; return; }
-    Object.assign(x, {title: t, url: u});
+    const url = /^[^\s@\/]+@[^\s@\/]+\.[a-z]+$/i.test(u) ? "mailto:" + u : u;
+    if (!/^(https?:\/\/|mailto:)/i.test(url)) { $("lErr").textContent = "ใส่ลิงก์ที่ขึ้นต้นด้วย https:// หรือใส่อีเมลก็ได้"; return; }
+    Object.assign(x, {title: t, url});
     if (isNew) profile.links.push(x); else profile.links[idx] = x;
     touch(); closeSheet(); renderProfile();
   });
