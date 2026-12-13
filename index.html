@@ -205,7 +205,7 @@ const applyProfile = p => {
     const k = iconKey(x.label, x.url);
     return `<a class="${k ? "has-ic" : ""}${x.sub ? " has-sub" : ""}" href="${esc(x.url)}" rel="noopener">${k ? `<img class="ic" src="${ICONS[k]}" alt="">` : ""}<span class="lb">${esc(x.label)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</a>`;
   }).join("");
-  $("links").innerHTML = (p.links || []).filter(x => x.title && okUrl(x.url)).map(x => `<a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a>`).join("");
+  $("links").innerHTML = (p.links || []).filter(x => x.title && (okUrl(x.url) || /^mailto:[^\s@]+@[^\s@]+$/i.test(x.url || ""))).map(x => `<a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a>`).join("");
   const t = p.theme || {}, r = document.documentElement.style;
   document.body.classList.add("l-" + (t.layout || "grid2"), "sh-" + (t.shape || "rounded"), "s-" + (t.social || "pill"), "b-" + (t.btn || "outline"));
   if (hex(t.accent)) r.setProperty("--rose", t.accent);
