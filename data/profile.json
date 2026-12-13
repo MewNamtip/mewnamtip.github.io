@@ -1,7 +1,7 @@
 {
   "name": "Mew Namtip",
-  "bio": "ความสวยสร้างได้ ไม่ยากเลย 💄✨\nmy hobby is my beauty 🎀\nแปะเฉพาะของที่ใช้จริง ดีจริง ไม่ดีไม่ปัก จบ 🤍",
-  "avatar": "",
+  "bio": "ความสวยสร้างได้ ไม่ยาก ✨\nMy hobby is my beauty 🎀\nแปะเฉพาะของที่ใช้จริง ดีจริง ไม่ดีไม่แปะ 🤍",
+  "avatar": "images/avatar-mew.jpg",
   "socials": [
     {
       "label": "TikTok",
@@ -41,7 +41,7 @@
     "Luxury · แบรนด์ลักชัวรี"
   ],
   "theme": {
-    "layout": "grid2",
+    "layout": "grid3",
     "shape": "rounded",
     "social": "pill",
     "accent": "#e8a0b4",
