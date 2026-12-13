@@ -91,6 +91,16 @@
   },
   {
     "category": "หน้า",
+    "name": "Srichand Skin Essential Fine Smooth คอนซีลเลอร์",
+    "image": "images/srichand-concealer.jpg",
+    "shopee": "https://s.shopee.co.th/6VQAosHjoX",
+    "tiktok": "https://vt.tiktok.com/ZS9aJ7Vjsup5K-uMloh/",
+    "other_name": "",
+    "other_url": "",
+    "note": "ไม่แห้ง ไม่เป็นตะกอน ชุ่มชื้น เกลี่ยง่าย ราคาดี"
+  },
+  {
+    "category": "หน้า",
     "name": "Maybelline Fit Me บลัชออน",
     "image": "images/maybelline-fitme-blush.jpg",
     "shopee": "https://s.shopee.co.th/20xlS67AvY",
@@ -98,6 +108,46 @@
     "other_name": "",
     "other_url": "",
     "note": "สี Proud สีชัด เนื้อแมท"
+  },
+  {
+    "category": "หน้า",
+    "name": "KAGE Filter Blush บลัชครีม",
+    "image": "images/kage-blush.jpg",
+    "shopee": "https://s.shopee.co.th/2gDSFvKUOn",
+    "tiktok": "https://vt.tiktok.com/ZS9aJvka9PuLR-zcNJs/",
+    "other_name": "",
+    "other_url": "",
+    "note": "บลัชครีม เลือกสีได้ตามชอบ"
+  },
+  {
+    "category": "หน้า",
+    "name": "CANMAKE Munyutto Highlighter",
+    "image": "images/canmake-highlight.jpg",
+    "shopee": "https://s.shopee.co.th/BW7HvNeaz",
+    "tiktok": "https://vt.tiktok.com/ZS9aJcpFeoKbU-2JUzO/",
+    "other_name": "",
+    "other_url": "",
+    "note": "สี 01 Moonlight Gem ไฮไลท์พุ่งมาก"
+  },
+  {
+    "category": "หน้า",
+    "name": "Judydoll Highlight & Contour พาเลตต์ 4 ช่อง",
+    "image": "images/judydoll-contour.jpg",
+    "shopee": "https://s.shopee.co.th/7fc8Dacxiz",
+    "tiktok": "https://vt.tiktok.com/ZS9aJckHE3bhM-tcHT8/",
+    "other_name": "",
+    "other_url": "",
+    "note": "คอนทัวร์ฝุ่นบวกไฮไลท์ ครบในตลับเดียว งัดดั้งจมูกสู้กล้อง"
+  },
+  {
+    "category": "หน้า",
+    "name": "KAGE Blurring Translucent Powder แป้งเบลอผิว",
+    "image": "images/kage-powder.jpg",
+    "shopee": "https://s.shopee.co.th/4qHwqHlUv2",
+    "tiktok": "https://vt.tiktok.com/ZS9aJcRoV96ve-khFDw/",
+    "other_name": "",
+    "other_url": "",
+    "note": "เบลอผิว ใช้เบคผิวและเบคใต้ตา"
   },
   {
     "category": "หน้า",
@@ -128,5 +178,15 @@
     "other_name": "",
     "other_url": "",
     "note": "สี Light"
+  },
+  {
+    "category": "ปาก",
+    "name": "essence Extreme Shine Volume Lipgloss",
+    "image": "images/essence-gloss.jpg",
+    "shopee": "https://s.shopee.co.th/2qWsRns8Qf",
+    "tiktok": "https://vt.tiktok.com/ZS9aJ7Red7FTD-WEFYC/",
+    "other_name": "",
+    "other_url": "",
+    "note": "ที่สุดของลิปกลอส ใช้มาอันนี้ดีที่สุด ราคาดี"
   }
 ]
