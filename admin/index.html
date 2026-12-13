@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>แก้ไขหน้าเว็บ · mewnamtip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3f4;--card:#fff;--ink:#1f1a1c;--mute:#8f8488;--line:#ece4e7;--rose:#e8a0b4;--accent:#d9708f;--ok:#2f9e6e;--bad:#d9534f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.5 "Kanit",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px 120px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:12px 16px 0;margin:0 -16px}
+.top .row{display:flex;align-items:center;gap:10px}
+.top h1{font-size:18px;font-weight:500;margin:0;flex:1}
+.top a.view{font-size:14px;color:var(--accent);text-decoration:none;font-weight:400}
+.tabs{display:flex;gap:6px;margin-top:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;min-height:42px;border:0;border-radius:12px;background:transparent;color:var(--mute);font-weight:400}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0001}
+.panel[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.card h2{font-size:15px;font-weight:500;margin:0 0 10px}
+.hint{color:var(--mute);font-size:13px;margin:4px 0 0}
+label.f{display:block;margin-top:12px;font-size:14px;color:var(--mute)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px;color:var(--ink)}
+label.f textarea{min-height:76px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:400}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.add{width:100%;border-style:dashed;color:var(--accent);border-color:var(--rose);margin-top:14px;min-height:52px;font-size:16px}
+.btn.danger{color:var(--bad);border-color:#f1c9c8}
+.btn:disabled{opacity:.45;cursor:default}
+.ico{width:36px;height:36px;border-radius:10px;border:0;background:transparent;display:grid;place-items:center;color:var(--mute);font-size:18px;flex:none}
+.ico:hover{background:var(--bg)}
+</style>
+</head>
+<body>
+
+<!-- connect screen -->
+<style>
+#connect{max-width:520px;margin:0 auto;padding:48px 20px}
+#connect h1{font-size:24px;font-weight:500;margin:0 0 6px}
+#connect ol{padding-left:20px;margin:12px 0}
+#connect li{margin:6px 0}
+#connect a{color:var(--accent)}
+.err{color:var(--bad);font-size:14px;margin-top:8px;min-height:20px}
+</style>
+<section id="connect" hidden>
+  <h1>เชื่อมต่อหน้าแก้ไข</h1>
+  <p class="hint">ทำครั้งเดียวในเครื่องนี้ หลังจากนี้เข้ามาแก้ได้เลย</p>
+  <div class="card">
+    <h2>สร้างรหัสเข้าแก้ไข (ทำใน GitHub)</h2>
+    <ol>
+      <li>เปิด <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">หน้าสร้างรหัสใน GitHub</a></li>
+      <li>ตั้งชื่ออะไรก็ได้ เช่น <b>แก้หน้าเว็บ</b> และตั้งวันหมดอายุให้นานที่สุด</li>
+      <li>ช่อง Repository access เลือก <b>Only select repositories</b> แล้วเลือก <b>mewnamtip.github.io</b></li>
+      <li>ช่อง Permissions เพิ่ม <b>Contents</b> แล้วตั้งเป็น <b>Read and write</b></li>
+      <li>กด <b>Generate token</b> แล้วกดคัดลอกรหัสที่ขึ้นต้นด้วย github_pat_</li>
+    </ol>
+    <label class="f">วางรหัสตรงนี้
+      <input id="tokenIn" type="password" autocomplete="off" placeholder="github_pat_…">
+    </label>
+    <div class="err" id="connErr"></div>
+    <button class="btn pri" id="connBtn" style="width:100%;margin-top:6px">เชื่อมต่อ</button>
+    <p class="hint">รหัสเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ใครใช้เครื่องนี้จะแก้หน้าเว็บได้ ถ้าเปลี่ยนเครื่อง ต้องวางรหัสใหม่</p>
+  </div>
+</section>
+
+<!-- app -->
+<div class="wrap" id="app" hidden>
+  <div class="top">
+    <div class="row">
+      <h1>แก้ไขหน้าเว็บ</h1>
+      <a class="view" href="../" target="_blank" rel="noopener">ดูหน้าเว็บ ↗</a>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="items" aria-selected="true">ของ</button>
+      <button role="tab" data-t="profile" aria-selected="false">โปรไฟล์</button>
+      <button role="tab" data-t="look" aria-selected="false">หน้าตา</button>
+    </div>
+  </div>
+
+  <style>
+  .plist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  .pitem{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+  .pitem .thumb{width:60px;height:60px;border-radius:12px;background:#fff center/cover;border:1px solid var(--line);flex:none;display:grid;place-items:center;color:var(--rose);font-size:22px}
+  .pitem .meta{flex:1;cursor:pointer}
+  .pitem .meta b{display:block;font-weight:400;font-size:15px;line-height:1.3}
+  .pitem .meta span{font-size:12px;color:var(--mute)}
+  .pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--bg);color:var(--mute);margin-right:4px}
+  .handle{cursor:grab;touch-action:none}
+  .sortable-ghost{opacity:.4}
+  .filter{display:flex;gap:8px;overflow-x:auto;margin-top:14px;scrollbar-width:none}
+  .filter button{flex:none;min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;color:var(--mute)}
+  .filter button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  </style>
+  <section class="panel" id="p-items">
+    <button class="btn add" id="addItem">+ เพิ่มของ</button>
+    <div class="filter" id="ifilter"></div>
+    <ul class="plist" id="plist"></ul>
+    <p class="hint" style="text-align:center;margin-top:14px">กดค้างที่ ⋮⋮ แล้วลากเพื่อเรียงลำดับ · แตะที่ชื่อเพื่อแก้</p>
+  </section>
+
+  <section class="panel" id="p-profile" hidden>
+    <div class="card">
+      <h2>รูปโปรไฟล์</h2>
+      <div style="display:flex;align-items:center;gap:16px">
+        <div id="avPrev" style="width:84px;height:84px;border-radius:50%;background:var(--bg) center/cover;border:1px solid var(--line);display:grid;place-items:center;color:var(--rose);font-size:28px;flex:none"></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label class="btn" style="cursor:pointer">เลือกรูป<input type="file" accept="image/*" id="avFile" hidden></label>
+          <button class="btn danger" id="avDel">เอารูปออก</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>ชื่อและ bio</h2>
+      <label class="f">ชื่อ<input id="pName" maxlength="60"></label>
+      <label class="f">bio ใต้ชื่อ<textarea id="pBio" maxlength="200"></textarea></label>
+      <label class="f">ข้อความท้ายหน้า<textarea id="pFoot" maxlength="200"></textarea></label>
+    </div>
+    <div class="card">
+      <h2>ปุ่มช่องทาง</h2>
+      <p class="hint">ใส่ชื่อแอปเป็น TikTok, Instagram หรือ Lemon8 โลโก้จะขึ้นเอง ลากเพื่อย้ายลำดับ</p>
+      <ul class="plist" id="slist"></ul>
+      <button class="btn add" id="addSoc">+ เพิ่มช่องทาง</button>
+    </div>
+  </section>
+
+  <style>
+  .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .opt{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:10px 6px 8px;text-align:center;font-size:13px;color:var(--mute)}
+  .opt[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+  .opt svg{display:block;margin:0 auto 6px;width:56px;height:44px}
+  .sw{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .sw button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+  .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+  .sw input{width:44px;height:44px;border:0;padding:0;background:none}
+  .crow{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .crow input{flex:1;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-size:16px}
+  </style>
+  <section class="panel" id="p-look" hidden>
+    <div class="card">
+      <h2>รูปแบบการเรียงของ</h2>
+      <div class="opts" id="oLayout"></div>
+    </div>
+    <div class="card">
+      <h2>ทรงรูปสินค้า</h2>
+      <div class="opts" id="oShape"></div>
+    </div>
+    <div class="card">
+      <h2>ปุ่มช่องทาง</h2>
+      <div class="opts" id="oSocial" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+    </div>
+    <div class="card">
+      <h2>สีธีม</h2>
+      <div class="sw" id="oAccent"></div>
+      <p class="hint">ใช้กับวงรอบรูปโปรไฟล์และจุดเล็กๆ ในหน้า</p>
+    </div>
+    <div class="card">
+      <h2>หมวด</h2>
+      <p class="hint">เปลี่ยนชื่อหมวดได้ ของในหมวดนั้นจะย้ายตามเอง หมวดที่ไม่มีของจะซ่อนในหน้าเว็บ</p>
+      <div id="clist"></div>
+      <button class="btn add" id="addCat">+ เพิ่มหมวด</button>
+    </div>
+  </section>
+</div>
+
+<!-- save bar -->
+<style>
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;justify-content:center}
+#bar .st{font-size:14px;color:var(--mute);flex:1;max-width:420px}
+#bar .st.ok{color:var(--ok)}#bar .st.bad{color:var(--bad)}
+#bar .btn.pri{min-width:130px}
+#bar[hidden]{display:none}
+</style>
+<div id="bar" hidden>
+  <span class="st" id="st">ยังไม่มีอะไรเปลี่ยน</span>
+  <button class="btn pri" id="saveBtn" disabled>บันทึก</button>
+</div>
+
+<!-- sheet -->
+<style>
+#sheet{position:fixed;inset:0;z-index:30;background:#0006;display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+#sheet .box{background:var(--card);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+#sheet h2{font-size:18px;font-weight:500;margin:0}
+.shead{display:flex;align-items:center;gap:8px}
+.shead h2{flex:1}
+.imgpick{display:flex;gap:14px;align-items:center;margin-top:12px}
+.imgpick .thumb{width:96px;height:96px;border-radius:16px;border:1px solid var(--line);background:#fff center/cover;display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;flex:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px}
+.seg button{border:0;background:#fff;padding:6px 10px;font-size:13px;color:var(--mute);min-height:34px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sfoot{display:flex;gap:10px;margin-top:18px}
+.sfoot .btn{flex:1}
+.confirm{margin-top:12px;padding:12px;border-radius:12px;background:#fdf0f0;color:var(--bad);font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.confirm[hidden]{display:none}
+</style>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="box" id="sbox"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script>
+{
+const OWNER = "MewNamtip", REPO = "mewnamtip.github.io", BRANCH = "main";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const DEF_CATS = ["ตา","หน้า","ปาก","ผม","อื่นๆ"];
+const ICONS = {tiktok: "../icons/tiktok.png", instagram: "../icons/instagram.png", lemon8: "../icons/lemon8.png"};
+const ACCENTS = ["#e8a0b4","#d9708f","#c9a27e","#b9a6d9","#8fb5a6","#1f1a1c"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} }};
+
+let token = store.get("mt_token") || "";
+let items = [], profile = {}, sha = {}, pending = {}, dirty = false, ifilter = "all";
+const b64enc = s => { const b = new TextEncoder().encode(s); let x = ""; for (let i = 0; i < b.length; i += 0x8000) x += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(x); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+
+const gh = async (path, opts = {}) => {
+  const r = await fetch(API + path + (opts.method ? "" : `?ref=${BRANCH}&t=${Date.now()}`), {
+    ...opts, cache: "no-store",
+    headers: {Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers || {})}
+  });
+  if (!r.ok) { const e = new Error("GitHub " + r.status); e.status = r.status; throw e; }
+  return r.json();
+};
+const getFile = async p => { const j = await gh(p); sha[p] = j.sha; return b64dec(j.content); };
+const putFile = async (p, b64, message) => {
+  let cur = null;
+  try { const j = await gh(p); cur = j.sha; } catch (e) { if (e.status !== 404) throw e; }
+  const j = await gh(p, {method: "PUT", body: JSON.stringify({message, content: b64, branch: BRANCH, ...(cur ? {sha: cur} : {})})});
+  sha[p] = j.content && j.content.sha;
+};
+
+// ---------- connect ----------
+const showConnect = msg => { $("connect").hidden = false; $("app").hidden = true; $("bar").hidden = true; $("connErr").textContent = msg || ""; };
+$("connBtn").addEventListener("click", async () => {
+  const t = $("tokenIn").value.trim();
+  if (!t) { $("connErr").textContent = "วางรหัสก่อนนะ"; return; }
+  token = t; $("connBtn").disabled = true; $("connErr").textContent = "กำลังเชื่อมต่อ…";
+  try { await load(); store.set("mt_token", t); }
+  catch (e) { token = ""; $("connErr").textContent = e.status === 401 || e.status === 403 || e.status === 404 ? "รหัสใช้ไม่ได้ เช็กว่าเลือก repo mewnamtip.github.io และให้สิทธิ์ Contents แบบ Read and write แล้ว" : "เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง"; }
+  $("connBtn").disabled = false;
+});
+
+const load = async () => {
+  const [pt, it] = await Promise.all([getFile("data/profile.json"), getFile("data/products.json")]);
+  profile = JSON.parse(pt); items = JSON.parse(it);
+  if (!Array.isArray(profile.categories) || !profile.categories.length) profile.categories = DEF_CATS.slice();
+  profile.theme = Object.assign({layout: "grid2", shape: "rounded", social: "pill", accent: "#e8a0b4"}, profile.theme || {});
+  profile.socials = profile.socials || [];
+  pending = {}; dirty = false;
+  $("connect").hidden = true; $("app").hidden = false; $("bar").hidden = false;
+  renderAll(); setStatus("ยังไม่มีอะไรเปลี่ยน");
+};
+
+// ---------- status / save ----------
+const setStatus = (t, cls = "") => { const s = $("st"); s.textContent = t; s.className = "st " + cls; };
+const touch = () => { dirty = true; $("saveBtn").disabled = false; setStatus("มีการแก้ไข ยังไม่ได้บันทึก"); };
+window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+$("saveBtn").addEventListener("click", async () => {
+  $("saveBtn").disabled = true; setStatus("กำลังบันทึก…");
+  try {
+    const keys = Object.keys(pending).filter(k => JSON.stringify([items, profile]).includes(k));
+    for (const [n, k] of keys.entries()) { setStatus(`กำลังอัปรูป ${n + 1}/${keys.length}…`); await putFile(k, pending[k].split(",")[1], "อัปรูป " + k); }
+    pending = {};
+    setStatus("กำลังบันทึกข้อมูล…");
+    await putFile("data/products.json", b64enc(JSON.stringify(items, null, 2) + "\n"), "แก้รายการของ");
+    await putFile("data/profile.json", b64enc(JSON.stringify(profile, null, 2) + "\n"), "แก้โปรไฟล์");
+    dirty = false; setStatus("บันทึกแล้ว ✓ หน้าเว็บจะอัปเดตในประมาณ 1 นาที", "ok"); renderAll();
+  } catch (e) {
+    $("saveBtn").disabled = false;
+    if (e.status === 401) { setStatus("รหัสหมดอายุหรือใช้ไม่ได้ ต้องเชื่อมต่อใหม่", "bad"); store.del("mt_token"); }
+    else setStatus("บันทึกไม่สำเร็จ ลองกดบันทึกอีกครั้ง", "bad");
+  }
+});
+
+// ---------- helpers ----------
+const imgSrc = p => !p ? "" : pending[p] || ("../" + p + "?t=" + Date.now().toString().slice(0, -5));
+const slug = s => (String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "img");
+const readImage = (file, mode) => new Promise((res, rej) => {
+  const url = URL.createObjectURL(file); const im = new Image();
+  im.onload = () => {
+    const S = 800, c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, S, S);
+    const w = im.naturalWidth, h = im.naturalHeight;
+    let sc = mode === "fit" ? Math.min(S * 0.86 / w, S * 0.86 / h) : Math.max(S / w, S / h);
+    const dw = w * sc, dh = h * sc; g.imageSmoothingQuality = "high";
+    g.drawImage(im, (S - dw) / 2, (S - dh) / 2, dw, dh);
+    URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.88));
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("img")); };
+  im.src = url;
+});
+const iconOf = (l, u) => { const k = Object.keys(ICONS).find(k => (String(l || "") + String(u || "")).toLowerCase().replace(/\s/g, "").includes(k)); return k ? ICONS[k] : ""; };
+
+// ---------- tabs ----------
+document.querySelector(".tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  ["items", "profile", "look"].forEach(t => $("p-" + t).hidden = t !== b.dataset.t);
+});
+
+const renderAll = () => { renderItems(); renderProfile(); renderLook(); };
+
+// ---------- items ----------
+const renderItems = () => {
+  const cats = profile.categories;
+  $("ifilter").innerHTML = ["all", ...cats].map(c => `<button data-c="${esc(c)}" aria-pressed="${c === ifilter}">${c === "all" ? "ทั้งหมด" : esc(c)} ${c === "all" ? items.length : items.filter(i => i.category === c).length}</button>`).join("");
+  $("plist").innerHTML = items.map((it, i) => ({it, i})).filter(({it}) => ifilter === "all" || it.category === ifilter).map(({it, i}) => {
+    const src = imgSrc(it.image);
+    const shops = [it.shopee && "Shopee", it.tiktok && "TikTok", it.other_url && (it.other_name || "ร้านอื่น")].filter(Boolean);
+    return `<li class="pitem" data-i="${i}"><button class="ico handle" aria-label="ลากเพื่อเรียง">⋮⋮</button><div class="thumb" style="${src ? `background-image:url('${esc(src)}')` : ""}">${src ? "" : esc((it.name || "?").charAt(0))}</div><div class="meta" data-edit="${i}"><b>${esc(it.name || "(ยังไม่มีชื่อ)")}</b><span><span class="pill">${esc(it.category || "-")}</span>${esc(shops.join(" · ") || "ยังไม่มีลิงก์")}</span></div><button class="ico" data-edit="${i}" aria-label="แก้">✎</button></li>`;
+  }).join("") || `<li class="hint" style="text-align:center;padding:30px">ยังไม่มีของในหมวดนี้</li>`;
+};
+$("ifilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ifilter = b.dataset.c; renderItems(); });
+$("plist").addEventListener("click", e => { const t = e.target.closest("[data-edit]"); if (t) editItem(+t.dataset.edit); });
+$("addItem").addEventListener("click", () => editItem(-1));
+if (window.Sortable) new Sortable($("plist"), {handle: ".handle", animation: 150, delay: 0, onEnd: ev => {
+  if (ev.oldIndex === ev.newIndex) return;
+  const vis = [...$("plist").children].map(li => +li.dataset.i);
+  // rebuild order: replace the visible subset positions with new order
+  const set = new Set(vis); const positions = items.map((_, i) => i).filter(i => set.has(i));
+  const moved = vis.map(i => items[i]); const copy = items.slice();
+  positions.forEach((p, k) => copy[p] = moved[k]); items = copy; touch(); renderItems();
+}});
+
+const editItem = idx => {
+  const isNew = idx < 0;
+  const it = isNew ? {category: ifilter !== "all" ? ifilter : profile.categories[0], name: "", image: "", shopee: "", tiktok: "", other_name: "", other_url: "", note: ""} : {...items[idx]};
+  let mode = "fit";
+  const box = $("sbox");
+  box.innerHTML = `
+    <div class="shead"><h2 id="sTitle">${isNew ? "เพิ่มของ" : "แก้ของ"}</h2><button class="ico" id="sClose" aria-label="ปิด">✕</button></div>
+    <div class="imgpick"><div class="thumb" id="iThumb"></div>
+      <div><label class="btn" style="cursor:pointer">เลือกรูป<input type="file" accept="image/*" id="iFile" hidden></label>
+      <div class="seg" id="iMode"><button data-m="fit" aria-pressed="true">พอดีรูป</button><button data-m="fill" aria-pressed="false">เต็มกรอบ</button></div>
+      <p class="hint">พอดีรูป = เห็นของทั้งชิ้นบนพื้นขาว</p></div></div>
+    <label class="f">ชื่อสินค้า<input id="iName" value="${esc(it.name)}" placeholder="เช่น Maybelline Fit Me คอนซีลเลอร์"></label>
+    <label class="f">หมวด<select id="iCat">${profile.categories.map(c => `<option ${c === it.category ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
+    <label class="f">หมายเหตุสั้นๆ (เบอร์สี / รีวิวสั้น)<input id="iNote" value="${esc(it.note)}" placeholder="เช่น สี 02 เนื้อแมท ติดทน"></label>
+    <label class="f">ลิงก์ Shopee<input id="iShopee" value="${esc(it.shopee)}" inputmode="url" placeholder="https://s.shopee.co.th/…"></label>
+    <label class="f">ลิงก์ TikTok Shop<input id="iTiktok" value="${esc(it.tiktok)}" inputmode="url" placeholder="https://vt.tiktok.com/…"></label>
+    <div class="row2"><label class="f">ร้านอื่น (ชื่อ)<input id="iOn" value="${esc(it.other_name)}" placeholder="Sephora / Lazada"></label>
+    <label class="f">ร้านอื่น (ลิงก์)<input id="iOu" value="${esc(it.other_url)}" inputmode="url" placeholder="https://…"></label></div>
+    <div class="err" id="iErr"></div>
+    <div class="confirm" id="iConf" hidden>ลบ "${esc(it.name || "ชิ้นนี้")}" ออกจากหน้าเว็บ? <button class="btn danger" id="iDelYes">ลบเลย</button><button class="btn" id="iDelNo">ไม่ลบ</button></div>
+    <div class="sfoot">${isNew ? "" : `<button class="btn danger" id="iDel">ลบ</button>`}<button class="btn pri" id="iOk">${isNew ? "เพิ่ม" : "ตกลง"}</button></div>`;
+  const setThumb = () => { const s = imgSrc(it.image); $("iThumb").style.backgroundImage = s ? `url('${s}')` : ""; $("iThumb").textContent = s ? "" : "ยังไม่มีรูป"; };
+  setThumb();
+  let lastFile = null;
+  const apply = async () => {
+    if (!lastFile) return;
+    try { const data = await readImage(lastFile, mode); const p = `images/${slug($("iName").value || lastFile.name)}-${Date.now().toString(36)}.jpg`; pending[p] = data; it.image = p; setThumb(); }
+    catch (e) { $("iErr").textContent = "เปิดรูปนี้ไม่ได้ ลองรูปอื่น"; }
+  };
+  $("iFile").addEventListener("change", e => { lastFile = e.target.files[0]; apply(); });
+  $("iMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; $("iMode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); apply(); });
+  $("sClose").addEventListener("click", closeSheet);
+  $("iOk").addEventListener("click", () => {
+    const v = id => $(id).value.trim();
+    if (!v("iName")) { $("iErr").textContent = "ใส่ชื่อสินค้าก่อนนะ"; return; }
+    const bad = ["iShopee", "iTiktok", "iOu"].find(id => v(id) && !/^https?:\/\//i.test(v(id)));
+    if (bad) { $("iErr").textContent = "ลิงก์ต้องขึ้นต้นด้วย https://"; return; }
+    Object.assign(it, {name: v("iName"), category: $("iCat").value, note: v("iNote"), shopee: v("iShopee"), tiktok: v("iTiktok"), other_name: v("iOn"), other_url: v("iOu")});
+    if (isNew) items.unshift(it); else items[idx] = it;
+    touch(); closeSheet(); renderItems();
+  });
+  if (!isNew) {
+    $("iDel").addEventListener("click", () => { $("iConf").hidden = false; });
+    $("iDelNo").addEventListener("click", () => { $("iConf").hidden = true; });
+    $("iDelYes").addEventListener("click", () => { items.splice(idx, 1); touch(); closeSheet(); renderItems(); });
+  }
+  openSheet();
+};
+const openSheet = () => { $("sheet").hidden = false; document.body.style.overflow = "hidden"; };
+const closeSheet = () => { $("sheet").hidden = true; document.body.style.overflow = ""; };
+$("sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
+
+// ---------- profile ----------
+const renderProfile = () => {
+  const s = imgSrc(profile.avatar); const a = $("avPrev");
+  a.style.backgroundImage = s ? `url('${s}')` : ""; a.textContent = s ? "" : (profile.name || "m").charAt(0);
+  if (document.activeElement !== $("pName")) $("pName").value = profile.name || "";
+  if (document.activeElement !== $("pBio")) $("pBio").value = profile.bio || "";
+  if (document.activeElement !== $("pFoot")) $("pFoot").value = profile.footer ?? "บางลิงก์เป็นลิงก์ affiliate อาจได้ค่าคอมเล็กน้อยเมื่อสั่งซื้อ โดยราคาที่จ่ายเท่าเดิม";
+  $("slist").innerHTML = profile.socials.map((x, i) => {
+    const ic = iconOf(x.label, x.url);
+    return `<li class="pitem" data-i="${i}"><button class="ico handle" aria-label="ลากเพื่อย้าย">⋮⋮</button><div class="thumb" style="width:40px;height:40px;border-radius:10px;${ic ? `background-image:url('${ic}')` : ""}">${ic ? "" : "🔗"}</div><div class="meta" data-s="${i}"><b>${esc(x.label)} <span style="color:var(--mute);font-size:13px">${esc(x.sub || "")}</span></b><span>${esc(x.url)}</span></div><button class="ico" data-s="${i}" aria-label="แก้">✎</button></li>`;
+  }).join("");
+};
+["pName", "pBio", "pFoot"].forEach(id => $(id).addEventListener("input", () => {
+  profile[{pName: "name", pBio: "bio", pFoot: "footer"}[id]] = $(id).value; touch();
+}));
+$("avFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const d = await readImage(f, "fill"); const p = `images/avatar-${Date.now().toString(36)}.jpg`; pending[p] = d; profile.avatar = p; touch(); renderProfile(); } catch (er) {}
+  e.target.value = "";
+});
+$("avDel").addEventListener("click", () => { profile.avatar = ""; touch(); renderProfile(); });
+$("slist").addEventListener("click", e => { const t = e.target.closest("[data-s]"); if (t) editSoc(+t.dataset.s); });
+$("addSoc").addEventListener("click", () => editSoc(-1));
+if (window.Sortable) new Sortable($("slist"), {handle: ".handle", animation: 150, onEnd: ev => {
+  if (ev.oldIndex === ev.newIndex) return;
+  const [m] = profile.socials.splice(ev.oldIndex, 1); profile.socials.splice(ev.newIndex, 0, m); touch(); renderProfile();
+}});
+const editSoc = idx => {
+  const isNew = idx < 0; const x = isNew ? {label: "", sub: "", url: ""} : {...profile.socials[idx]};
+  $("sbox").innerHTML = `
+    <div class="shead"><h2 id="sTitle">${isNew ? "เพิ่มช่องทาง" : "แก้ช่องทาง"}</h2><button class="ico" id="sClose" aria-label="ปิด">✕</button></div>
+    <label class="f">ชื่อแอป<input id="sLabel" value="${esc(x.label)}" placeholder="TikTok / Instagram / Lemon8 / Fastwork"></label>
+    <label class="f">คำเล็กต่อท้าย (ไม่ใส่ก็ได้)<input id="sSub" value="${esc(x.sub)}" placeholder="เช่น ช่องหลัก หรือ @ชื่อ"></label>
+    <label class="f">ลิงก์<input id="sUrl" value="${esc(x.url)}" inputmode="url" placeholder="https://…"></label>
+    <div class="err" id="sErr"></div>
+    <div class="confirm" id="sConf" hidden>ลบปุ่มนี้? <button class="btn danger" id="sDelYes">ลบเลย</button><button class="btn" id="sDelNo">ไม่ลบ</button></div>
+    <div class="sfoot">${isNew ? "" : `<button class="btn danger" id="sDel">ลบ</button>`}<button class="btn pri" id="sOk">${isNew ? "เพิ่ม" : "ตกลง"}</button></div>`;
+  $("sClose").addEventListener("click", closeSheet);
+  $("sOk").addEventListener("click", () => {
+    const l = $("sLabel").value.trim(), u = $("sUrl").value.trim();
+    if (!l) { $("sErr").textContent = "ใส่ชื่อแอปก่อนนะ"; return; }
+    if (!/^https?:\/\//i.test(u)) { $("sErr").textContent = "ลิงก์ต้องขึ้นต้นด้วย https://"; return; }
+    Object.assign(x, {label: l, sub: $("sSub").value.trim(), url: u});
+    if (isNew) profile.socials.push(x); else profile.socials[idx] = x;
+    touch(); closeSheet(); renderProfile();
+  });
+  if (!isNew) {
+    $("sDel").addEventListener("click", () => $("sConf").hidden = false);
+    $("sDelNo").addEventListener("click", () => $("sConf").hidden = true);
+    $("sDelYes").addEventListener("click", () => { profile.socials.splice(idx, 1); touch(); closeSheet(); renderProfile(); });
+  }
+  openSheet();
+};
+
+// ---------- look ----------
+const box = "fill:none;stroke:currentColor;stroke-width:2";
+const LAYOUTS = [
+  ["grid2", "กริด 2 แถว", `<svg viewBox="0 0 56 44"><rect x="6" y="4" width="20" height="16" rx="3" style="${box}"/><rect x="30" y="4" width="20" height="16" rx="3" style="${box}"/><rect x="6" y="24" width="20" height="16" rx="3" style="${box}"/><rect x="30" y="24" width="20" height="16" rx="3" style="${box}"/></svg>`],
+  ["grid3", "กริด 3 แถว", `<svg viewBox="0 0 56 44">${[0, 1, 2].map(c => [0, 1].map(r => `<rect x="${4 + c * 17}" y="${5 + r * 18}" width="14" height="14" rx="2" style="${box}"/>`).join("")).join("")}</svg>`],
+  ["list", "รายการ", `<svg viewBox="0 0 56 44">${[0, 1, 2].map(r => `<rect x="6" y="${4 + r * 13}" width="10" height="10" rx="2" style="${box}"/><line x1="20" y1="${9 + r * 13}" x2="50" y2="${9 + r * 13}" style="${box}"/>`).join("")}</svg>`]];
+const SHAPES = [
+  ["rounded", "มุมมน", `<svg viewBox="0 0 56 44"><rect x="12" y="4" width="32" height="32" rx="9" style="${box}"/></svg>`],
+  ["square", "สี่เหลี่ยม", `<svg viewBox="0 0 56 44"><rect x="12" y="4" width="32" height="32" rx="1" style="${box}"/></svg>`],
+  ["circle", "วงกลม", `<svg viewBox="0 0 56 44"><circle cx="28" cy="20" r="16" style="${box}"/></svg>`]];
+const SOCIALS = [
+  ["pill", "ปุ่มมีชื่อ", `<svg viewBox="0 0 56 44"><rect x="4" y="14" width="48" height="16" rx="8" style="${box}"/><rect x="9" y="18" width="8" height="8" rx="2" fill="currentColor"/></svg>`],
+  ["icon", "ไอคอนใหญ่", `<svg viewBox="0 0 56 44">${[0, 1, 2].map(c => `<rect x="${5 + c * 17}" y="12" width="14" height="14" rx="4" fill="currentColor"/>`).join("")}</svg>`]];
+const opts = (el, list, key) => {
+  $(el).innerHTML = list.map(([v, l, svg]) => `<button class="opt" data-v="${v}" aria-pressed="${profile.theme[key] === v}">${svg}${l}</button>`).join("");
+  $(el).onclick = e => { const b = e.target.closest("button"); if (!b) return; profile.theme[key] = b.dataset.v; touch(); renderLook(); };
+};
+const renderLook = () => {
+  opts("oLayout", LAYOUTS, "layout"); opts("oShape", SHAPES, "shape"); opts("oSocial", SOCIALS, "social");
+  const a = profile.theme.accent;
+  $("oAccent").innerHTML = ACCENTS.map(c => `<button style="background:${c}" data-c="${c}" aria-pressed="${c === a}" aria-label="สี ${c}"></button>`).join("") + `<input type="color" id="accPick" value="${/^#[0-9a-f]{6}$/i.test(a) ? a : "#e8a0b4"}" aria-label="เลือกสีเอง">`;
+  $("oAccent").onclick = e => { const b = e.target.closest("button"); if (!b) return; profile.theme.accent = b.dataset.c; touch(); renderLook(); };
+  $("accPick").onchange = e => { profile.theme.accent = e.target.value; touch(); renderLook(); };
+  $("clist").innerHTML = profile.categories.map((c, i) => `<div class="crow" data-i="${i}"><button class="ico" data-up="${i}" aria-label="เลื่อนขึ้น" ${i ? "" : "disabled"}>↑</button><input value="${esc(c)}" data-old="${esc(c)}" aria-label="ชื่อหมวด"><span class="hint" style="margin:0;width:44px;text-align:center">${items.filter(x => x.category === c).length} ชิ้น</span><button class="ico" data-del="${i}" aria-label="ลบหมวด">✕</button></div>`).join("");
+};
+$("clist").addEventListener("change", e => {
+  const inp = e.target.closest("input"); if (!inp) return;
+  const old = inp.dataset.old, nw = inp.value.trim(); if (!nw || nw === old) { inp.value = old; return; }
+  if (profile.categories.includes(nw)) { inp.value = old; return; }
+  profile.categories = profile.categories.map(c => c === old ? nw : c);
+  items.forEach(x => { if (x.category === old) x.category = nw; });
+  if (ifilter === old) ifilter = nw;
+  touch(); renderLook(); renderItems();
+});
+$("clist").addEventListener("click", e => {
+  const up = e.target.closest("[data-up]"), del = e.target.closest("[data-del]");
+  if (up) { const i = +up.dataset.up; const c = profile.categories; [c[i - 1], c[i]] = [c[i], c[i - 1]]; touch(); renderLook(); renderItems(); }
+  if (del) {
+    const i = +del.dataset.del, name = profile.categories[i], n = items.filter(x => x.category === name).length;
+    if (n) { del.closest(".crow").insertAdjacentHTML("afterend", `<p class="hint" style="color:var(--bad)">หมวดนี้ยังมีของ ${n} ชิ้น ย้ายของไปหมวดอื่นก่อนค่อยลบนะ</p>`); return; }
+    if (profile.categories.length <= 1) return;
+    profile.categories.splice(i, 1); touch(); renderLook(); renderItems();
+  }
+});
+$("addCat").addEventListener("click", () => {
+  let n = "หมวดใหม่", k = 2; while (profile.categories.includes(n)) n = "หมวดใหม่ " + k++;
+  profile.categories.push(n); touch(); renderLook(); renderItems();
+  const ins = $("clist").querySelectorAll("input"); ins[ins.length - 1].focus(); ins[ins.length - 1].select();
+});
+
+// ---------- start ----------
+if (token) load().catch(e => showConnect(e.status === 401 ? "รหัสหมดอายุ วางรหัสใหม่นะ" : "เชื่อมต่อไม่ได้ ลองวางรหัสใหม่")); else showConnect();
+}
+</script>
+</body>
+</html>
