@@ -121,6 +121,7 @@ label.f textarea{min-height:76px;resize:vertical}
     <div class="card">
       <h2>ชื่อและ bio</h2>
       <label class="f">ชื่อ<input id="pName" maxlength="60"></label>
+      <label class="f">ชื่อเว็บ (ขึ้นบนแท็บและตอนแชร์ลิงก์)<input id="pTitle" maxlength="60" placeholder="Mew's Picks ♡ ป้ายยาของที่ใช้"></label>
       <label class="f">bio ใต้ชื่อ<textarea id="pBio" maxlength="200"></textarea></label>
       <label class="f">ลายเซ็นท้ายหน้า<input id="pSign" maxlength="40" placeholder="with love, Mew ✦"></label>
       <label class="f">ข้อความท้ายหน้า<textarea id="pFoot" maxlength="200"></textarea></label>
@@ -489,6 +490,7 @@ const renderProfile = () => {
   a.style.backgroundImage = s ? `url('${s}')` : ""; a.textContent = s ? "" : (profile.name || "m").charAt(0);
   if (document.activeElement !== $("pName")) $("pName").value = profile.name || "";
   if (document.activeElement !== $("pBio")) $("pBio").value = profile.bio || "";
+  if (document.activeElement !== $("pTitle")) $("pTitle").value = profile.title || "";
   if (document.activeElement !== $("pSign")) $("pSign").value = profile.sign ?? "with love, Mew ✦";
   $("llist").innerHTML = profile.links.map((x, i) => `<li class="pitem" data-i="${i}"><button class="ico handle" aria-label="ลากเพื่อย้าย">⋮⋮</button><div class="meta" data-l="${i}"><b>${esc(x.title)}</b><span>${esc(x.url)}</span></div><button class="ico" data-l="${i}" aria-label="แก้">✎</button></li>`).join("") || `<li class="hint">ยังไม่มีปุ่ม</li>`;
   if (document.activeElement !== $("pFoot")) $("pFoot").value = profile.footer ?? "บางลิงก์เป็นลิงก์ affiliate อาจได้ค่าคอมเล็กน้อยเมื่อสั่งซื้อ โดยราคาที่จ่ายเท่าเดิม";
@@ -497,8 +499,8 @@ const renderProfile = () => {
     return `<li class="pitem" data-i="${i}"><button class="ico handle" aria-label="ลากเพื่อย้าย">⋮⋮</button><div class="thumb" style="width:40px;height:40px;border-radius:10px;${ic ? `background-image:url('${ic}')` : ""}">${ic ? "" : "🔗"}</div><div class="meta" data-s="${i}"><b>${esc(x.label)} <span style="color:var(--mute);font-size:13px">${esc(x.sub || "")}</span></b><span>${esc(x.url)}</span></div><button class="ico" data-s="${i}" aria-label="แก้">✎</button></li>`;
   }).join("");
 };
-["pName", "pBio", "pFoot", "pSign"].forEach(id => $(id).addEventListener("input", () => {
-  profile[{pName: "name", pBio: "bio", pFoot: "footer", pSign: "sign"}[id]] = $(id).value; touch();
+["pName", "pTitle", "pBio", "pFoot", "pSign"].forEach(id => $(id).addEventListener("input", () => {
+  profile[{pName: "name", pTitle: "title", pBio: "bio", pFoot: "footer", pSign: "sign"}[id]] = $(id).value; touch();
 }));
 $("avFile").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
