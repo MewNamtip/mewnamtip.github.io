@@ -1,6 +1,6 @@
 {
   "name": "Mew Namtip",
-  "bio": "ความสวยสร้างได้ ไม่ยาก ✨\nMy hobby is my beauty 🎀\nแปะเฉพาะของที่ใช้จริง ดีจริง ไม่ดีไม่แปะ 🤍",
+  "bio": "Hi, I'm Mew! ♡\nรวมไอเทมที่ชอบ ใช้จริง และอยากบอกต่อ\nทั้ง Beauty, Fashion & Little things that make life better.\nไม่ได้มีแต่ของใหม่ แต่เป็นของที่เราหยิบมาใช้ซ้ำจริง ๆ",
   "avatar": "images/avatar-mew.jpg",
   "socials": [
     {
@@ -12,6 +12,11 @@
       "label": "TikTok",
       "sub": "ช่องรอง",
       "url": "https://www.tiktok.com/@mewnamtip"
+    },
+    {
+      "label": "YouTube",
+      "sub": "@mew_namtip",
+      "url": "https://youtube.com/@mew_namtip?si=QhYtQz3qGjhNx-Uw"
     },
     {
       "label": "Instagram",
@@ -37,6 +42,8 @@
     "Lips · ลิปสติกและลิปกลอส",
     "Skincare · สกินแคร์",
     "Hair · ดูแลเส้นผม",
+    "Fashion · เสื้อผ้า กระเป๋า รองเท้า และเครื่องประดับ",
+    "Lifestyle · ของใช้ชิ้นเล็กที่ทำให้แต่ละวันดีขึ้น",
     "Tools · อุปกรณ์แต่งหน้า",
     "Luxury · แบรนด์ลักชัวรี"
   ],
