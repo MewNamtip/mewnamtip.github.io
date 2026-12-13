@@ -1,0 +1,68 @@
+media:
+  input: images
+  output: images
+
+content:
+  - name: products
+    label: ของที่ใช้
+    type: file
+    path: data/products.json
+    list: true
+    fields:
+      - name: category
+        label: หมวด
+        type: select
+        required: true
+        options:
+          values: [ตา, ปาก, หน้า, ผม, อื่นๆ]
+      - name: name
+        label: ชื่อสินค้า
+        type: string
+        required: true
+      - name: image
+        label: รูปสินค้า
+        type: image
+      - name: shopee
+        label: ลิงก์ Shopee
+        type: string
+      - name: tiktok
+        label: ลิงก์ TikTok Shop
+        type: string
+      - name: other_name
+        label: ร้านอื่น (ชื่อร้าน เช่น Sephora)
+        type: string
+      - name: other_url
+        label: ร้านอื่น (ลิงก์)
+        type: string
+      - name: note
+        label: หมายเหตุสั้นๆ (ไม่ใส่ก็ได้)
+        type: string
+
+  - name: profile
+    label: โปรไฟล์และช่องทาง
+    type: file
+    path: data/profile.json
+    fields:
+      - name: name
+        label: ชื่อ
+        type: string
+      - name: bio
+        label: คำอธิบาย
+        type: string
+      - name: avatar
+        label: รูปโปรไฟล์
+        type: image
+      - name: socials
+        label: ช่องทางติดตาม
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: ชื่อแอป
+            type: string
+          - name: sub
+            label: คำเล็กต่อท้าย (เช่น ช่องหลัก)
+            type: string
+          - name: url
+            label: ลิงก์
+            type: string
