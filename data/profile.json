@@ -1,7 +1,7 @@
 {
   "name": "Mew Namtip",
-  "bio": "ความสวยสร้างได้ ไม่ยาก ✨\nMy hobby is my beauty 🎀\nแปะเฉพาะของที่ใช้จริง ดีจริง ไม่ดีไม่แปะ 🤍",
-  "avatar": "images/avatar-mxlu07ky.jpg",
+  "bio": "ความสวยสร้างได้ ไม่ยากเลย 💄✨\nmy hobby is my beauty 🎀\nแปะเฉพาะของที่ใช้จริง ดีจริง ไม่ดีไม่ปัก จบ 🤍",
+  "avatar": "",
   "socials": [
     {
       "label": "TikTok",
@@ -30,16 +30,26 @@
     }
   ],
   "categories": [
-    "ตา",
-    "หน้า",
-    "ปาก",
-    "ผม",
-    "อื่นๆ"
+    "Base · รองพื้นและแป้ง",
+    "Cheeks · บลัชออนและคอนทัวร์",
+    "Eyes · แต่งตา",
+    "Lids & Lenses · ตาสองชั้นและคอนแทกต์เลนส์",
+    "Lips · ลิปสติกและลิปกลอส",
+    "Skincare · สกินแคร์",
+    "Hair · ดูแลเส้นผม",
+    "Tools · อุปกรณ์แต่งหน้า",
+    "Luxury · แบรนด์ลักชัวรี"
   ],
   "theme": {
-    "layout": "grid3",
+    "layout": "grid2",
     "shape": "rounded",
     "social": "pill",
-    "accent": "#e8a0b4"
-  }
+    "accent": "#e8a0b4",
+    "bg": "#ffffff",
+    "ink": "#1f1a1c",
+    "btn": "outline",
+    "font": "vibes"
+  },
+  "links": [],
+  "sign": "with love, Mew ✦"
 }

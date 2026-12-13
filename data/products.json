@@ -1,192 +1,249 @@
 [
   {
-    "category": "ตา",
+    "category": "Lids & Lenses · ตาสองชั้นและคอนแทกต์เลนส์",
     "name": "Cosluxe Winky Eyes ตาข่ายติดตาสองชั้น",
     "image": "images/cosluxe-winky.jpg",
     "shopee": "https://s.shopee.co.th/2BHBbH9uBN",
     "tiktok": "https://vt.tiktok.com/ZS9aJV47rDTWh-SOsgN/",
     "other_name": "",
     "other_url": "",
-    "note": "ใช้ไซซ์ S เหมาะกับตาเล็ก ชั้นหลบใน"
+    "note": "ใช้ไซซ์ S เหมาะกับตาเล็ก ชั้นหลบใน",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "ตา",
-    "name": "Magister คอนแทคเลนส์ Blush Girl 14.2 มม.",
+    "category": "Lids & Lenses · ตาสองชั้นและคอนแทกต์เลนส์",
+    "name": "Magister คอนแทกต์เลนส์ Blush Girl 14.2 มม.",
     "image": "images/magister-buffbrown.jpg",
     "shopee": "https://s.shopee.co.th/1gKv0ZSLjs",
     "tiktok": "https://vt.tiktok.com/ZS9aJb6jdRgSP-8Ejxh/",
     "other_name": "",
     "other_url": "",
-    "note": "สี Buff Brown ตาหวาน ใส่แล้วไม่เลื่อน"
+    "note": "สี Buff Brown ตาหวาน ใส่แล้วไม่เลื่อน",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "ตา",
+    "category": "Eyes · แต่งตา",
     "name": "JMCY ปากกาดอลลี่อาย 2in1",
     "image": "images/jmcy-dolleye.jpg",
     "shopee": "https://s.shopee.co.th/3VmZC0GJjT",
     "tiktok": "https://vt.tiktok.com/ZS9aJbVSCyHX5-OCo0z/",
     "other_name": "",
     "other_url": "",
-    "note": "สี 02 แอปปริคอต"
+    "note": "สี 02 แอปปริคอต",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "ตา",
+    "category": "Eyes · แต่งตา",
     "name": "Maybelline Hyper Sharp Extreme Liner อายไลเนอร์",
     "image": "images/maybelline-hypersharp.jpg",
     "shopee": "https://s.shopee.co.th/4qHwnHgXji",
     "tiktok": "https://vt.tiktok.com/ZS9aJpGQJojBn-1Q5Bv/",
     "other_name": "",
     "other_url": "",
-    "note": "สีเข้มใช้กรีดอายไลเนอร์ สีอ่อนใช้เขียนคิ้ว คิ้วคมมาก"
+    "note": "สีเข้มใช้กรีดอายไลเนอร์ สีอ่อนใช้เขียนคิ้ว คิ้วคมมาก",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "ตา",
+    "category": "Eyes · แต่งตา",
     "name": "Maybelline Super Lock Brow Gel ที่ปัดคิ้ว",
     "image": "images/maybelline-superlock.jpg",
     "shopee": "https://s.shopee.co.th/gSNpkL0WR",
     "tiktok": "https://vt.tiktok.com/ZS9aJp8casb6w-Q6D0e/",
     "other_name": "TikTok Shop (เฉดใหม่)",
     "other_url": "https://vt.tiktok.com/ZS9aJpVfLT2jm-VTMDf/",
-    "note": "จึ้งมาก ปัดแล้วคิ้วตั้ง"
+    "note": "จึ้งมาก ปัดแล้วคิ้วตั้ง",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "ตา",
+    "category": "Eyes · แต่งตา",
     "name": "Joocyee 12 Shades อายแชโดว์พาเลตต์",
     "image": "images/joocyee-palette.jpg",
     "shopee": "https://s.shopee.co.th/2gDSEqqVHG",
     "tiktok": "https://vt.tiktok.com/ZS9aJnuJuS5BS-8i2mR/",
     "other_name": "",
     "other_url": "",
-    "note": "สีเข้มชัด สายฝอ"
+    "note": "สีเข้มชัด สายฝอ",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "ตา",
+    "category": "Eyes · แต่งตา",
     "name": "Bbia Ready To Wear Eye Palette",
     "image": "images/bbia-08-coolgray.jpg",
     "shopee": "https://s.shopee.co.th/AKctNBLnM4",
     "tiktok": "https://vt.tiktok.com/ZS9aJnQ8aNWRn-VGcAA/",
     "other_name": "",
     "other_url": "",
-    "note": "สี 08 Cool Gray สายฝอ สีเข้ม สีครบ ตลับเล็กพกง่าย"
+    "note": "สี 08 Cool Gray สายฝอ สีเข้ม สีครบ ตลับเล็กพกง่าย",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "หน้า",
+    "category": "Base · รองพื้นและแป้ง",
     "name": "Maybelline Super Stay Lumi-Matte รองพื้น",
     "image": "images/maybelline-superstay.jpg",
     "shopee": "https://s.shopee.co.th/2LaboM7TpD",
     "tiktok": "https://vt.tiktok.com/ZS9aJgKYaqm5c-hlhX4/",
     "other_name": "",
     "other_url": "",
-    "note": "ราคาดีมาก งานผิวสวย เกือบเท่ารองพื้นตัวดัง"
+    "note": "ราคาดีมาก งานผิวสวย เกือบเท่ารองพื้นตัวดัง",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "หน้า",
+    "category": "Base · รองพื้นและแป้ง",
     "name": "Maybelline Fit Me คอนซีลเลอร์",
     "image": "images/maybelline-fitme-concealer.jpg",
     "shopee": "https://s.shopee.co.th/3B9io50DUK",
     "tiktok": "https://vt.tiktok.com/ZS9aJpU1tVFFv-7uF9U/",
     "other_name": "",
     "other_url": "",
-    "note": "เนื้อดีมาก เกินราคาจริงๆ"
+    "note": "เนื้อดีมาก เกินราคาจริงๆ",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "หน้า",
+    "category": "Base · รองพื้นและแป้ง",
     "name": "Srichand Skin Essential Fine Smooth คอนซีลเลอร์",
     "image": "images/srichand-concealer.jpg",
     "shopee": "https://s.shopee.co.th/6VQAosHjoX",
     "tiktok": "https://vt.tiktok.com/ZS9aJ7Vjsup5K-uMloh/",
     "other_name": "",
     "other_url": "",
-    "note": "ไม่แห้ง ไม่เป็นตะกอน ชุ่มชื้น เกลี่ยง่าย ราคาดี"
+    "note": "ไม่แห้ง ไม่เป็นตะกอน ชุ่มชื้น เกลี่ยง่าย ราคาดี",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "หน้า",
+    "category": "Cheeks · บลัชออนและคอนทัวร์",
     "name": "Maybelline Fit Me บลัชออน",
     "image": "images/maybelline-fitme-blush.jpg",
     "shopee": "https://s.shopee.co.th/20xlS67AvY",
     "tiktok": "https://vt.tiktok.com/ZS9aJWUVUqkHc-Q529H/",
     "other_name": "",
     "other_url": "",
-    "note": "สี Proud สีชัด เนื้อแมท"
+    "note": "สี Proud สีชัด เนื้อแมท",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "หน้า",
+    "category": "Cheeks · บลัชออนและคอนทัวร์",
     "name": "KAGE Filter Blush บลัชครีม",
     "image": "images/kage-blush.jpg",
     "shopee": "https://s.shopee.co.th/2gDSFvKUOn",
     "tiktok": "https://vt.tiktok.com/ZS9aJvka9PuLR-zcNJs/",
     "other_name": "",
     "other_url": "",
-    "note": "บลัชครีม เลือกสีได้ตามชอบ"
+    "note": "บลัชครีม เลือกสีได้ตามชอบ",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "หน้า",
+    "category": "Cheeks · บลัชออนและคอนทัวร์",
     "name": "CANMAKE Munyutto Highlighter",
     "image": "images/canmake-highlight.jpg",
     "shopee": "https://s.shopee.co.th/BW7HvNeaz",
     "tiktok": "https://vt.tiktok.com/ZS9aJcpFeoKbU-2JUzO/",
     "other_name": "",
     "other_url": "",
-    "note": "สี 01 Moonlight Gem ไฮไลท์พุ่งมาก"
+    "note": "สี 01 Moonlight Gem ไฮไลท์พุ่งมาก",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "หน้า",
+    "category": "Cheeks · บลัชออนและคอนทัวร์",
     "name": "Judydoll Highlight & Contour พาเลตต์ 4 ช่อง",
     "image": "images/judydoll-contour.jpg",
     "shopee": "https://s.shopee.co.th/7fc8Dacxiz",
     "tiktok": "https://vt.tiktok.com/ZS9aJckHE3bhM-tcHT8/",
     "other_name": "",
     "other_url": "",
-    "note": "คอนทัวร์ฝุ่นบวกไฮไลท์ ครบในตลับเดียว งัดดั้งจมูกสู้กล้อง"
+    "note": "คอนทัวร์ฝุ่นบวกไฮไลท์ ครบในตลับเดียว งัดดั้งจมูกสู้กล้อง",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "หน้า",
+    "category": "Base · รองพื้นและแป้ง",
     "name": "KAGE Blurring Translucent Powder แป้งเบลอผิว",
     "image": "images/kage-powder.jpg",
     "shopee": "https://s.shopee.co.th/4qHwqHlUv2",
     "tiktok": "https://vt.tiktok.com/ZS9aJcRoV96ve-khFDw/",
     "other_name": "",
     "other_url": "",
-    "note": "เบลอผิว ใช้เบคผิวและเบคใต้ตา"
+    "note": "เบลอผิว ใช้เบคผิวและเบคใต้ตา",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "หน้า",
+    "category": "Base · รองพื้นและแป้ง",
     "name": "Maybelline Fit Me Matte & Poreless แป้งตลับ",
     "image": "images/maybelline-fitme.jpg",
     "shopee": "https://s.shopee.co.th/9V3mLQwZmb",
     "tiktok": "https://vt.tiktok.com/ZS9aJgSHpWAMn-fezZn/",
     "other_name": "",
     "other_url": "",
-    "note": "เบอร์ 128 เบลนด์คอนทัวร์นัวมาก ไม่เป็นคราบ ที่สุดของแป้ง"
+    "note": "เบอร์ 128 เบลนด์คอนทัวร์นัวมาก ไม่เป็นคราบ ที่สุดของแป้ง",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "หน้า",
+    "category": "Cheeks · บลัชออนและคอนทัวร์",
     "name": "TimePhoria Eclipse Spark คอนทัวร์สติ๊ก 2in1",
     "image": "images/timephoria-contour.jpg",
     "shopee": "https://s.shopee.co.th/60TuAs0HCu",
     "tiktok": "https://vt.tiktok.com/ZS9aJgeqaHefW-krL3B/",
     "other_name": "",
     "other_url": "",
-    "note": "สี 02 Umbra"
+    "note": "สี 02 Umbra",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "หน้า",
+    "category": "Cheeks · บลัชออนและคอนทัวร์",
     "name": "hince True Dimension Radiance Balm",
     "image": "images/hince-balm-light.jpg",
     "shopee": "https://s.shopee.co.th/5VXdZmSU7D",
     "tiktok": "https://vt.tiktok.com/ZS9aJb3pfFchk-ARE3w/",
     "other_name": "",
     "other_url": "",
-    "note": "สี Light"
+    "note": "สี Light",
+    "fav": false,
+    "badge": "",
+    "code": ""
   },
   {
-    "category": "ปาก",
+    "category": "Lips · ลิปสติกและลิปกลอส",
     "name": "essence Extreme Shine Volume Lipgloss",
     "image": "images/essence-gloss.jpg",
     "shopee": "https://s.shopee.co.th/2qWsRns8Qf",
     "tiktok": "https://vt.tiktok.com/ZS9aJ7Red7FTD-WEFYC/",
     "other_name": "",
     "other_url": "",
-    "note": "ที่สุดของลิปกลอส ใช้มาอันนี้ดีที่สุด ราคาดี"
+    "note": "ที่สุดของลิปกลอส ใช้มาอันนี้ดีที่สุด ราคาดี",
+    "fav": false,
+    "badge": "",
+    "code": ""
   }
 ]
