@@ -74,6 +74,7 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 .links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:10px 46px;border-radius:16px;text-decoration:none;font-weight:400;font-size:15px;position:relative;transition:transform .15s}
 .links a:active{transform:scale(.98)}
 .links a::after{content:"›";position:absolute;right:18px;opacity:.5;font-size:20px}
+.links a[href^="mailto:"]::after{content:"คัดลอก";font-size:12px;opacity:.55}
 </style>
 <header class="hero">
   <div class="ring"><div class="av" id="av" aria-hidden="true"></div></div>
@@ -332,6 +333,14 @@ $("share").addEventListener("click", async () => {
   const d = {title: document.title, url: location.href.split("?")[0]};
   if (navigator.share) { try { await navigator.share(d); return; } catch (e) { if (e.name === "AbortError") return; } }
   toast(await copy(d.url) ? "คัดลอกลิงก์แล้ว ✓" : d.url);
+});
+// ปุ่มอีเมล: แตะแล้วคัดลอกอีเมลให้ก่อน แล้วค่อยเปิดแอปเมล (บางแอป เช่นเบราว์เซอร์ใน TikTok/IG เปิดแอปเมลไม่ได้)
+$("links").addEventListener("click", async e => {
+  const a = e.target.closest('a[href^="mailto:"]'); if (!a) return;
+  e.preventDefault();
+  const mail = decodeURIComponent(a.getAttribute("href").slice(7).split("?")[0]);
+  toast(await copy(mail) ? "คัดลอกอีเมลแล้ว ✓ " + mail : mail);
+  setTimeout(() => { location.href = a.getAttribute("href"); }, 700);
 });
 $("top").addEventListener("click", () => scrollTo({top: 0, behavior: "smooth"}));
 addEventListener("scroll", () => $("top").classList.toggle("on", scrollY > 700), {passive: true});
