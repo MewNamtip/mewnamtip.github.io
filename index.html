@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fdf0f4'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23e8a0b4' font-family='sans-serif'%3Em%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fff;--soft:#faf7f8;--ink:#1f1a1c;--mute:#9a8f93;--line:#efe8ea;--rose:#e8a0b4}
 *{box-sizing:border-box;min-width:0}
@@ -24,12 +24,15 @@ a{color:inherit}
 <body>
 <main>
 <style>
-.hero{padding:56px 0 28px;text-align:center}
-.av{width:96px;height:96px;margin:0 auto 16px;border-radius:50%;background:var(--soft) center/cover;border:2px solid var(--bg);box-shadow:0 0 0 2px var(--rose);display:grid;place-items:center;font-size:34px;font-weight:300;color:var(--rose)}
-h1{margin:0;font-size:24px;line-height:1.1;font-weight:400;letter-spacing:.04em}
-.tag{margin:6px auto 22px;color:var(--mute);font-size:15px;max-width:34ch;white-space:pre-line}
+.hero{margin:0 -20px;padding:52px 20px 30px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--rose) 22%,#fff) 0%,#fff 72%)}
+.ring{width:112px;height:112px;margin:0 auto 18px;padding:3px;border-radius:50%;background:linear-gradient(135deg,var(--rose),#ecd3a4 55%,var(--rose));box-shadow:0 8px 24px color-mix(in srgb,var(--rose) 35%,transparent)}
+.av{width:100%;height:100%;border-radius:50%;background:#fff center/cover;border:3px solid #fff;display:grid;place-items:center;font:italic 500 40px "Playfair Display",serif;color:var(--rose)}
+h1{margin:0;font:italic 500 32px/1.1 "Playfair Display",Georgia,serif;letter-spacing:.01em}
+h1::before,h1::after{content:"✦";font:300 12px "Kanit";color:#d6b77c;vertical-align:middle;margin:0 10px;font-style:normal}
+.tag{margin:12px auto 24px;color:#6f6468;font-size:15px;line-height:1.75;max-width:34ch;white-space:pre-line}
 .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.soc a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;font-weight:400;transition:background .2s}
+.soc a{display:inline-flex;align-items:center;min-height:42px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 1px 3px #b07a8a14;text-decoration:none;font-size:14px;font-weight:400;transition:background .2s,transform .2s}
+.soc a:active{transform:scale(.97)}
 .soc a:hover{background:var(--soft)}
 .soc .ic{width:20px;height:20px;border-radius:6px;margin-right:7px;flex:none}
 .soc small{color:var(--mute);margin-left:5px;font-size:12px}
@@ -41,7 +44,7 @@ h1{margin:0;font-size:24px;line-height:1.1;font-weight:400;letter-spacing:.04em}
 .s-icon .soc a.has-ic{width:auto;min-width:56px}
 </style>
 <header class="hero">
-  <div class="av" id="av" aria-hidden="true"></div>
+  <div class="ring"><div class="av" id="av" aria-hidden="true"></div></div>
   <h1 id="name"></h1>
   <p class="tag" id="bio"></p>
   <nav class="soc" id="soc" aria-label="ช่องทางติดตาม"></nav>
@@ -62,19 +65,21 @@ h1{margin:0;font-size:24px;line-height:1.1;font-weight:400;letter-spacing:.04em}
 </section>
 
 <style>
-.sec{margin:30px 0 12px;font-size:13px;font-weight:400;color:var(--mute);letter-spacing:.08em}
+.sec{display:flex;align-items:center;gap:12px;margin:34px 0 16px;font:italic 500 18px "Playfair Display","Kanit",serif;color:var(--ink)}
+.sec::before,.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin-top:18px}
 .sec+.grid{margin-top:0}
 .item{display:flex;flex-direction:column}
-.ph{aspect-ratio:1;border-radius:18px;background:#fff;border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;margin-bottom:10px}
+.ph{aspect-ratio:1;border-radius:18px;background:#fff;border:1px solid #f4eef0;box-shadow:0 6px 18px #b07a8a12;overflow:hidden;display:grid;place-items:center;margin-bottom:10px}
 .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .item:hover .ph img{transform:scale(1.03)}
 .ph span{font-size:40px;color:var(--rose);font-weight:300}
 .item h3{margin:0;font-size:15px;line-height:1.35;font-weight:400}
 .item p{margin:2px 0 10px;color:var(--mute);font-size:13px}
 .btns{display:flex;flex-direction:column;gap:6px;margin-top:auto}
-.btn{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:14px;font-weight:400;transition:background .2s}
+.btn{display:flex;align-items:center;gap:8px;min-height:42px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;font-size:14px;font-weight:400;transition:background .2s}
 .btn:hover{background:var(--soft)}
+.btn:active{transform:scale(.98)}
 .btn i{width:8px;height:8px;border-radius:50%;flex:none}
 .btn em{margin-left:auto;font-style:normal;color:var(--mute)}
 /* layouts */
@@ -163,7 +168,7 @@ const draw = () => {
     const groups = CATS.slice(1).map(([k, label]) => [label, rows.filter(i => i.c === k)]);
     const other = rows.filter(i => !known.includes(i.c));
     if (other.length) groups.push(["อื่นๆ", other]);
-    listEl.innerHTML = groups.filter(g => g[1].length).map(([label, g]) => `<h2 class="sec">หมวด${esc(label)}</h2><div class="grid">${g.map(card).join("")}</div>`).join("");
+    listEl.innerHTML = groups.filter(g => g[1].length).map(([label, g]) => `<h2 class="sec">${esc(label)}</h2><div class="grid">${g.map(card).join("")}</div>`).join("");
   } else listEl.innerHTML = `<div class="grid">${rows.map(card).join("")}</div>`;
 };
 catsEl.addEventListener("click", e => {
