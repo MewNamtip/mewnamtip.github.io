@@ -28,5 +28,18 @@
       "sub": "2",
       "url": "https://s.lemon8-app.com/s/GgFYwSRYRZR"
     }
-  ]
+  ],
+  "categories": [
+    "ตา",
+    "หน้า",
+    "ปาก",
+    "ผม",
+    "อื่นๆ"
+  ],
+  "theme": {
+    "layout": "grid2",
+    "shape": "rounded",
+    "social": "pill",
+    "accent": "#e8a0b4"
+  }
 }
