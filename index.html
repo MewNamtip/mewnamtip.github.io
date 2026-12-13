@@ -9,12 +9,10 @@
 <meta property="og:description" content="ของที่ใช้ในคลิป รวมลิงก์ Shopee และ TikTok Shop ไว้ที่เดียว">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fdf0f4'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23e8a0b4' font-family='sans-serif'%3Em%3C/text%3E%3C/svg%3E">
-<meta name="claude:search" content="A clean white, minimal link-in-bio page for a beauty creator, similar to Linktree, showing the makeup products she uses as a photo grid. Visitors filter by category such as eyes or lips, search by name, and tap store buttons like Shopee or TikTok Shop under each product photo. Also links to her TikTok, Instagram and Lemon8 accounts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141113);--soft:light-dark(#faf7f8,#1d191b);--ink:light-dark(#1f1a1c,#f4eef0);--mute:light-dark(#9a8f93,#9d9195);--line:light-dark(#efe8ea,#2c2629);--rose:light-dark(#e8a0b4,#e8a0b4)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--soft:#faf7f8;--ink:#1f1a1c;--mute:#9a8f93;--line:#efe8ea;--rose:#e8a0b4}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 "Kanit",system-ui,sans-serif;overflow-x:clip;letter-spacing:.01em}
 main{max-width:560px;margin:0 auto;padding:0 20px 56px}
@@ -27,19 +25,25 @@ a{color:inherit}
 <main>
 <style>
 .hero{padding:56px 0 28px;text-align:center}
-.av{width:92px;height:92px;margin:0 auto 16px;border-radius:50%;background:var(--soft) center/cover;border:1px solid var(--line);display:grid;place-items:center;font-size:34px;font-weight:300;color:var(--rose)}
+.av{width:96px;height:96px;margin:0 auto 16px;border-radius:50%;background:var(--soft) center/cover;border:2px solid var(--bg);box-shadow:0 0 0 2px var(--rose);display:grid;place-items:center;font-size:34px;font-weight:300;color:var(--rose)}
 h1{margin:0;font-size:24px;line-height:1.1;font-weight:400;letter-spacing:.04em}
-.tag{margin:6px auto 22px;color:var(--mute);font-size:15px;max-width:30ch}
+.tag{margin:6px auto 22px;color:var(--mute);font-size:15px;max-width:34ch;white-space:pre-line}
 .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .soc a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;font-weight:400;transition:background .2s}
 .soc a:hover{background:var(--soft)}
 .soc .ic{width:20px;height:20px;border-radius:6px;margin-right:7px;flex:none}
 .soc small{color:var(--mute);margin-left:5px;font-size:12px}
+.s-icon .soc{gap:12px}
+.s-icon .soc a.has-ic{padding:0;border:0;min-height:0;flex-direction:column;font-size:11px;color:var(--mute);gap:4px;width:56px}
+.s-icon .soc a.has-ic .ic{width:44px;height:44px;border-radius:12px;margin:0}
+.s-icon .soc a.has-ic small{display:block;margin:0;font-size:11px;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-icon .soc a.has-ic.has-sub .lb{display:none}
+.s-icon .soc a.has-ic{width:auto;min-width:56px}
 </style>
 <header class="hero">
-  <div class="av" id="av" aria-hidden="true">m</div>
-  <h1 id="name">mewnamtip</h1>
-  <p class="tag" id="bio">ของที่ใช้ในคลิป รวมไว้ที่นี่ที่เดียว</p>
+  <div class="av" id="av" aria-hidden="true"></div>
+  <h1 id="name"></h1>
+  <p class="tag" id="bio"></p>
   <nav class="soc" id="soc" aria-label="ช่องทางติดตาม"></nav>
 </header>
 
@@ -63,9 +67,9 @@ h1{margin:0;font-size:24px;line-height:1.1;font-weight:400;letter-spacing:.04em}
 .sec+.grid{margin-top:0}
 .item{display:flex;flex-direction:column}
 .ph{aspect-ratio:1;border-radius:18px;background:#fff;border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;margin-bottom:10px}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.item:hover .ph img{transform:scale(1.03)}
 .ph span{font-size:40px;color:var(--rose);font-weight:300}
-.item .ph img{transition:transform .3s}.item:hover .ph img{transform:scale(1.03)}
 .item h3{margin:0;font-size:15px;line-height:1.35;font-weight:400}
 .item p{margin:2px 0 10px;color:var(--mute);font-size:13px}
 .btns{display:flex;flex-direction:column;gap:6px;margin-top:auto}
@@ -73,54 +77,75 @@ h1{margin:0;font-size:24px;line-height:1.1;font-weight:400;letter-spacing:.04em}
 .btn:hover{background:var(--soft)}
 .btn i{width:8px;height:8px;border-radius:50%;flex:none}
 .btn em{margin-left:auto;font-style:normal;color:var(--mute)}
+/* layouts */
+.l-grid3 .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+.l-grid3 .item h3{font-size:13px}.l-grid3 .item p{font-size:12px}
+.l-grid3 .btn{min-height:34px;padding:4px 8px;font-size:12px;gap:6px}.l-grid3 .btn em{display:none}
+.l-list .grid{grid-template-columns:1fr;gap:14px}
+.l-list .item{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.l-list .ph{grid-row:1/4;margin:0}
+.l-list .item p{margin-bottom:6px}
+.l-list .btns{flex-direction:row;flex-wrap:wrap}
+.l-list .btn{min-height:36px;padding:4px 12px}
+/* shapes */
+.sh-square .ph{border-radius:4px}
+.sh-circle .ph{border-radius:50%}
 .empty{grid-column:1/-1;text-align:center;padding:56px 16px;color:var(--mute);border:1px dashed var(--line);border-radius:20px}
 .empty b{display:block;color:var(--ink);font-weight:400;margin-bottom:4px}
 footer{margin-top:44px;text-align:center;color:var(--mute);font-size:12px}
 </style>
 <section aria-live="polite" id="list"></section>
-<footer>บางลิงก์เป็นลิงก์ affiliate อาจได้ค่าคอมเล็กน้อยเมื่อสั่งซื้อ โดยราคาที่จ่ายเท่าเดิม</footer>
+<footer id="foot">บางลิงก์เป็นลิงก์ affiliate อาจได้ค่าคอมเล็กน้อยเมื่อสั่งซื้อ โดยราคาที่จ่ายเท่าเดิม</footer>
 </main>
 
 <script>
 {
 const STORE = {"shopee":"#ee4d2d","tiktok shop":"#1f1a1c","sephora":"#111111","lazada":"#0f146d","watsons":"#00a0af","eveandboy":"#ff6f91","boots":"#05054b"};
-const CATS = [["all","ทั้งหมด"],["ตา","ตา"],["ปาก","ปาก"],["หน้า","หน้า"],["ผม","ผม"],["อื่นๆ","อื่นๆ"]];
+const ICONS = {tiktok: "icons/tiktok.png", instagram: "icons/instagram.png", lemon8: "icons/lemon8.png"};
+const DEF_CATS = ["ตา","ปาก","หน้า","ผม","อื่นๆ"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const okUrl = u => /^https?:\/\//i.test(u || "");
 const $ = id => document.getElementById(id);
-const catsEl = $("cats"), listEl = $("list"), q = $("q");
-let ITEMS = [], cat = "all", loaded = false, failed = false;
-try { const h = decodeURIComponent(location.hash.slice(1)); if (CATS.some(c => c[0] === h)) cat = h; } catch (e) {}
-
-const img = u => (u || "").trim();
 const DAY = (() => { const d = new Date(); return "" + d.getFullYear() + (d.getMonth() + 1) + d.getDate() + d.getHours(); })();
+const bust = p => p + (p.includes("?") ? "&" : "?") + "d=" + DAY;
+const iconKey = (l, u) => Object.keys(ICONS).find(k => (String(l || "") + " " + String(u || "")).toLowerCase().replace(/\s/g, "").includes(k));
+const catsEl = $("cats"), listEl = $("list"), q = $("q");
+let ITEMS = [], CATS = [["all", "ทั้งหมด"]], cat = "all", loaded = false, failed = false;
+
 const getJSON = p => fetch(p + "?v=" + Date.now(), {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
-const ICONS = {tiktok: "icons/tiktok.png", instagram: "icons/instagram.png", lemon8: "icons/lemon8.png"};
-const icon = l => { const k = Object.keys(ICONS).find(k => String(l || "").toLowerCase().replace(/\s/g, "").includes(k)); return k ? `<img class="ic" src="${ICONS[k]}" alt="" width="20" height="20">` : ""; };
-const drawHead = p => {
-  if (!p) return;
-  if (p.name) { $("name").textContent = p.name; document.title = p.name + " ของที่ใช้"; $("av").textContent = p.name.trim().charAt(0); }
-  if (p.bio) $("bio").textContent = p.bio;
-  if (p.avatar) { $("av").style.backgroundImage = `url("${String(p.avatar).replace(/"/g, "%22")}")`; $("av").textContent = ""; }
-  $("soc").innerHTML = (p.socials || []).filter(x => okUrl(x.url))
-    .map(x => `<a href="${esc(x.url)}" rel="noopener">${icon(x.label)}${esc(x.label)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</a>`).join("");
+const applyProfile = p => {
+  p = p || {};
+  const name = p.name || "mewnamtip";
+  $("name").textContent = name; document.title = name + " ของที่ใช้";
+  $("bio").textContent = p.bio || "";
+  if (p.avatar) { $("av").style.backgroundImage = `url("${bust(p.avatar).replace(/"/g, "%22")}")`; $("av").textContent = ""; }
+  else $("av").textContent = name.trim().charAt(0);
+  $("soc").innerHTML = (p.socials || []).filter(x => okUrl(x.url)).map(x => {
+    const k = iconKey(x.label, x.url);
+    return `<a class="${k ? "has-ic" : ""}${x.sub ? " has-sub" : ""}" href="${esc(x.url)}" rel="noopener">${k ? `<img class="ic" src="${ICONS[k]}" alt="">` : ""}<span class="lb">${esc(x.label)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</a>`;
+  }).join("");
+  const t = p.theme || {};
+  document.body.classList.add("l-" + (t.layout || "grid2"), "sh-" + (t.shape || "rounded"), "s-" + (t.social || "pill"));
+  if (/^#[0-9a-f]{6}$/i.test(t.accent || "")) document.documentElement.style.setProperty("--rose", t.accent);
+  const cats = Array.isArray(p.categories) && p.categories.length ? p.categories : DEF_CATS;
+  CATS = [["all", "ทั้งหมด"], ...cats.map(c => [c, c])];
+  if (p.footer !== undefined) $("foot").textContent = p.footer;
 };
 const toItems = arr => (Array.isArray(arr) ? arr : []).map(r => {
   const links = [["Shopee", r.shopee], ["TikTok Shop", r.tiktok]];
   if (r.other_url) links.push([r.other_name || "ร้านอื่น", r.other_url]);
-  const c = CATS.some(x => x[0] === r.category) ? r.category : "อื่นๆ";
-  return {c, n: String(r.name || "").trim(), img: img(r.image), note: String(r.note || ""), links: links.filter(l => okUrl(l[1]))};
+  return {c: String(r.category || ""), n: String(r.name || "").trim(), img: String(r.image || "").trim(), note: String(r.note || ""), links: links.filter(l => okUrl(l[1]))};
 }).filter(i => i.n);
 
 const drawCats = () => {
   catsEl.innerHTML = CATS.filter(([k]) => k === "all" || !loaded || ITEMS.some(i => i.c === k)).map(([k, label]) => {
     const n = k === "all" ? ITEMS.length : ITEMS.filter(i => i.c === k).length;
-    return `<button data-k="${esc(k)}" aria-pressed="${k === cat}">${label}<b>${n}</b></button>`;
+    return `<button data-k="${esc(k)}" aria-pressed="${k === cat}">${esc(label)}<b>${n}</b></button>`;
   }).join("");
 };
 const card = i => {
-  const ph = i.img ? `<img src="${esc(i.img + (i.img.includes("?") ? "&" : "?") + "d=" + DAY)}" alt="${esc(i.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${esc(i.n.charAt(0)).replace(/'/g, "")}'}))">` : `<span aria-hidden="true">${esc(i.n.charAt(0))}</span>`;
+  const ph = i.img ? `<img src="${esc(bust(i.img))}" alt="${esc(i.n)}" loading="lazy">` : `<span aria-hidden="true">${esc(i.n.charAt(0))}</span>`;
   const b = i.links.map(([s, u]) =>
     `<a class="btn" href="${esc(u)}" rel="noopener"><i style="background:${STORE[s.toLowerCase()] || "var(--rose)"}"></i>${esc(s)}<em>›</em></a>`).join("");
   return `<article class="item"><div class="ph">${ph}</div><h3>${esc(i.n)}</h3><p>${esc(i.note)}</p><div class="btns">${b}</div></article>`;
@@ -134,22 +159,21 @@ const draw = () => {
   if (!ITEMS.length) { listEl.innerHTML = msg("กำลังจัดของเข้าชั้น", "อีกนิดเดียว ของที่ใช้ในคลิปจะขึ้นตรงนี้"); return; }
   if (!rows.length) { listEl.innerHTML = msg("ยังไม่มีของในหมวดนี้", "ลองหมวดอื่นหรือคำอื่นดูนะ"); return; }
   if (cat === "all" && !t) {
-    listEl.innerHTML = CATS.slice(1).map(([k, label]) => {
-      const g = rows.filter(i => i.c === k);
-      return g.length ? `<h2 class="sec">หมวด${label}</h2><div class="grid">${g.map(card).join("")}</div>` : "";
-    }).join("");
+    const known = CATS.slice(1).map(c => c[0]);
+    const groups = CATS.slice(1).map(([k, label]) => [label, rows.filter(i => i.c === k)]);
+    const other = rows.filter(i => !known.includes(i.c));
+    if (other.length) groups.push(["อื่นๆ", other]);
+    listEl.innerHTML = groups.filter(g => g[1].length).map(([label, g]) => `<h2 class="sec">หมวด${esc(label)}</h2><div class="grid">${g.map(card).join("")}</div>`).join("");
   } else listEl.innerHTML = `<div class="grid">${rows.map(card).join("")}</div>`;
 };
 catsEl.addEventListener("click", e => {
   const btn = e.target.closest("button"); if (!btn) return;
-  cat = btn.dataset.k;
-  try { history.replaceState(null, "", cat === "all" ? location.pathname : "#" + encodeURIComponent(cat)); } catch (e2) {}
-  drawCats(); draw();
+  cat = btn.dataset.k; drawCats(); draw();
 });
 q.addEventListener("input", draw);
-drawCats(); draw();
-getJSON("data/profile.json").then(drawHead).catch(() => {});
-getJSON("data/products.json").then(r => { ITEMS = toItems(r); loaded = true; drawCats(); draw(); })
+draw();
+Promise.all([getJSON("data/profile.json").catch(() => ({})), getJSON("data/products.json")])
+  .then(([p, items]) => { applyProfile(p); ITEMS = toItems(items); loaded = true; drawCats(); draw(); })
   .catch(() => { failed = true; draw(); });
 }
 </script>
