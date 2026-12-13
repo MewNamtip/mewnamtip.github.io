@@ -92,8 +92,27 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 .rail::-webkit-scrollbar{display:none}
 .rail .item{flex:0 0 42%;scroll-snap-align:start}
 </style>
+<style>
+.browse{margin-top:30px}
+.browse[hidden]{display:none}
+.clist{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
+.clist button{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:10px 14px;border:0;border-top:1px solid var(--line);background:none;text-align:left;transition:background .2s}
+.clist button:first-child{border-top:0}
+.clist button:hover,.clist button:active{background:var(--soft)}
+.clist .th{width:56px;height:56px;border-radius:14px;background:#fff center/cover;border:1px solid var(--line);flex:none;display:grid;place-items:center;color:var(--gold);font-size:22px}
+.clist .tx{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.clist .tx b{font-weight:500;font-size:16px}
+.clist .tx small{color:var(--mute);font-size:13px;margin-top:2px}
+.clist .n{color:var(--mute);font-size:13px}
+.clist .chev{color:var(--mute);font-size:22px;line-height:1;margin-left:2px}
+</style>
+<section class="browse" id="browse" hidden aria-labelledby="brT">
+  <h2 class="sec" id="brT"><span class="en disp">Shop my picks</span><span class="th">เลือกดูตามหมวดได้เลย</span></h2>
+  <div class="clist" id="clist"></div>
+</section>
+
 <section class="fav" id="fav" hidden aria-labelledby="favT">
-  <h2 class="sec" id="favT"><span class="en disp">Holy Grails</span><span class="th">ของรัก ใช้ซ้ำไม่มีเบื่อ</span></h2>
+  <h2 class="sec" id="favT"><span class="en disp">All-time Favorites</span><span class="th">ของรักที่หยิบมาใช้ซ้ำบ่อยที่สุด</span></h2>
   <div class="rail" id="rail"></div>
 </section>
 
@@ -139,6 +158,7 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 .btn i{width:8px;height:8px;border-radius:50%;flex:none}
 .btn em{margin-left:auto;font-style:normal;opacity:.45;font-size:13px}
 .btn .s{display:none}
+.btn i.emo{width:auto;height:auto;border-radius:0;font-style:normal;font-size:15px;line-height:1;background:none}
 .btn i.lg{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;color:#fff;font:500 10px/1 "Kanit";font-style:normal}
 .b-soft .btn{border-color:transparent;background:var(--soft)}
 .b-filled .btn{border-color:var(--ink);background:var(--ink);color:var(--bg)}
@@ -170,7 +190,7 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 footer{margin-top:52px;text-align:center;color:var(--mute);font-size:12px;line-height:1.7}
 footer .disp{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
 </style>
-<p class="intro">ของทุกชิ้นตรงนี้ มิวซื้อเองใช้เองจริง ✦ แตะปุ่มใต้รูปเพื่อไปดูที่ร้านได้เลย</p>
+<p class="intro">ทุกชิ้นตรงนี้ มิวซื้อเองใช้เองจริง ✦ แตะปุ่มใต้รูปเพื่อไปดูที่ร้านได้เลย</p>
 <section aria-live="polite" id="list"></section>
 <footer><span class="disp" id="sign">with love, Mew ✦</span><span id="foot">บางลิงก์เป็นลิงก์ affiliate อาจได้ค่าคอมเล็กน้อยเมื่อสั่งซื้อ โดยราคาที่จ่ายเท่าเดิม</span></footer>
 </main>
@@ -179,8 +199,8 @@ footer .disp{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
 {
 // สีและข้อความปุ่มของแต่ละร้าน [สี, ตัวอักษรบนโลโก้, ข้อความเต็ม, ข้อความสั้น]
 const STORE = {
-  "shopee": ["#ee4d2d", "S", "ดูใน Shopee", "Shopee"],
-  "tiktok shop": ["#111111", "T", "พิกัด TikTok Shop", "TikTok"],
+  "shopee": ["#ee4d2d", "🧡", "ดูพิกัดใน Shopee", "Shopee"],
+  "tiktok shop": ["#111111", "♪", "ไปดูใน TikTok Shop", "TikTok"],
   "sephora": ["#111111", "S", "ดูใน Sephora", "Sephora"],
   "lazada": ["#0f146d", "L", "ดูใน Lazada", "Lazada"],
   "watsons": ["#00a0af", "W", "ดูใน Watsons", "Watsons"],
@@ -264,7 +284,7 @@ const card = (i, showStar) => {
   const b = i.links.map(([s, u]) => {
     const [col, ch, full, short] = storeOf(s);
     const label = /^(shopee|tiktok shop)$/i.test(s) ? full : s;
-    return `<a class="btn" href="${esc(u)}" rel="noopener" aria-label="${esc(label)}: ${esc(i.n)}"><i class="lg" style="background:${col}" aria-hidden="true">${esc(ch)}</i><span class="l">${esc(label)}</span><span class="s">${esc(short)}</span><em aria-hidden="true">↗</em></a>`;
+    return `<a class="btn" href="${esc(u)}" rel="noopener" aria-label="${esc(label)}: ${esc(i.n)}">${/^[A-Z]$/.test(ch) ? `<i class="lg" style="background:${col}" aria-hidden="true">${esc(ch)}</i>` : `<i class="emo" style="color:${col}" aria-hidden="true">${ch}</i>`}<span class="l">${esc(label)}</span><span class="s">${esc(short)}</span><em aria-hidden="true">↗</em></a>`;
   }).join("");
   return `<article class="item"><div class="ph">${ph}${i.badge ? `<b class="badge">${esc(i.badge)}</b>` : ""}${showStar && i.fav ? `<span class="star" title="ของรัก">★</span>` : ""}</div><h3>${esc(i.n)}</h3>${i.note ? `<p>${esc(i.note)}</p>` : `<p></p>`}${i.code ? `<button class="code" data-code="${esc(i.code)}">โค้ด ${esc(i.code)}</button>` : ""}<div class="btns">${b}</div></article>`;
 };
@@ -284,16 +304,26 @@ const draw = () => {
   groups = groups.filter(g => g[1].length);
   $("fav").hidden = !!t || !ITEMS.some(i => i.fav);
   $("rail").innerHTML = ITEMS.filter(i => i.fav).map(i => card(i, false)).join("");
+  const favs = ITEMS.filter(i => i.fav), thumb = arr => { const f = arr.find(i => i.img); return f ? `style="background-image:url('${esc(bust(f.img))}')"` : ""; };
+  const allG = CATS.map((c, k) => [c, ITEMS.filter(i => i.c === c), slugc(c, k)]).filter(g => g[1].length);
+  $("browse").hidden = !!t;
+  $("clist").innerHTML = allG.map(([c, g, id]) => { const [en, th] = split(c); return `<button data-id="${id}"><span class="th" ${thumb(g)}></span><span class="tx"><b>${esc(en)}</b>${th ? `<small>${esc(th)}</small>` : ""}</span><span class="n">${g.length}</span><span class="chev" aria-hidden="true">›</span></button>`; }).join("")
+    + (favs.length ? `<button data-id="fav"><span class="th" ${thumb(favs)}></span><span class="tx"><b>All-time Favorites</b><small>ของรักที่หยิบมาใช้ซ้ำบ่อยที่สุด</small></span><span class="n">${favs.length}</span><span class="chev" aria-hidden="true">›</span></button>` : "");
+  if (pick === "fav") groups = [["All-time Favorites · ของรักที่หยิบมาใช้ซ้ำบ่อยที่สุด", rows.filter(i => i.fav), "fav"]].filter(g => g[1].length);
   if (pick !== "all" && !groups.some(g => g[2] === pick)) pick = "all";
-  $("cats").innerHTML = `<button data-id="all" aria-pressed="${pick === "all"}" class="${pick === "all" ? "on" : ""}">ทั้งหมด<b>${rows.length}</b></button>` + groups.map(([c, g, id]) => `<button data-id="${id}" aria-pressed="${pick === id}" class="${pick === id ? "on" : ""}">${esc(split(c)[0])}<b>${g.length}</b></button>`).join("");
+  $("cats").innerHTML = `<button data-id="all" aria-pressed="${pick === "all"}" class="${pick === "all" ? "on" : ""}">ทั้งหมด<b>${rows.length}</b></button>` + (ITEMS.some(i => i.fav) && !t ? `<button data-id="fav" aria-pressed="${pick === "fav"}" class="${pick === "fav" ? "on" : ""}">♡ Favorites<b>${ITEMS.filter(i => i.fav).length}</b></button>` : "") + groups.filter(g => g[2] !== "fav").map(([c, g, id]) => `<button data-id="${id}" aria-pressed="${pick === id}" class="${pick === id ? "on" : ""}">${esc(split(c)[0])}<b>${g.length}</b></button>`).join("");
   if (!rows.length) { L.innerHTML = msg("หาไม่เจอเลย 🥲", "ลองพิมพ์คำอื่นดูนะ เช่น ชื่อแบรนด์ หรือ บลัช ลิป คิ้ว"); return; }
   L.innerHTML = groups.filter(g => pick === "all" || g[2] === pick).map(([c, g, id]) => { const [en, th] = split(c); return `<h2 class="sec" id="${id}"><span class="en disp">${esc(en)}</span>${th ? `<span class="th">${esc(th)}</span>` : ""}</h2><div class="grid">${g.map(i => card(i, true)).join("")}</div>`; }).join("");
 };
 // แตะหมวด = กรองให้เห็นเฉพาะหมวดนั้น แตะ "ทั้งหมด" = เห็นทุกชิ้น
+const choose = (id, jump) => {
+  pick = id; draw();
+  const t = document.querySelector(".tools"); if (jump || t.getBoundingClientRect().top <= 1) scrollTo({top: t.offsetTop + 1, behavior: "smooth"});
+};
+$("clist").addEventListener("click", e => { const b = e.target.closest("button"); if (b) choose(b.dataset.id, true); });
 $("cats").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  pick = b.dataset.id; draw();
-  const t = document.querySelector(".tools"); if (t.getBoundingClientRect().top <= 1) scrollTo({top: t.offsetTop + 1, behavior: "smooth"});
+  choose(b.dataset.id);
   const on = $("cats").querySelector(".on"); if (on) on.scrollIntoView({block: "nearest", inline: "center", behavior: "smooth"});
 });
 $("q").addEventListener("input", draw);
