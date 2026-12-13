@@ -113,6 +113,7 @@ label.f textarea{min-height:76px;resize:vertical}
         <div id="avPrev" style="width:84px;height:84px;border-radius:50%;background:var(--bg) center/cover;border:1px solid var(--line);display:grid;place-items:center;color:var(--rose);font-size:28px;flex:none"></div>
         <div style="display:flex;flex-direction:column;gap:8px">
           <label class="btn" style="cursor:pointer">เลือกรูป<input type="file" accept="image/*" id="avFile" hidden></label>
+          <button class="btn" id="avAdj">ซูม / เลื่อนรูป</button>
           <button class="btn danger" id="avDel">เอารูปออก</button>
         </div>
       </div>
@@ -234,13 +235,40 @@ label.f textarea{min-height:76px;resize:vertical}
   <div class="box" id="sbox"></div>
 </div>
 
+<!-- cropper -->
+<style>
+#crop{position:fixed;inset:0;z-index:40;background:#1f1a1cee;display:flex;align-items:center;justify-content:center;padding:16px}
+#crop[hidden]{display:none}
+#crop .cbox{background:var(--card);border-radius:22px;padding:16px;width:100%;max-width:400px}
+#crop h2{font-size:17px;font-weight:500;margin:0 0 4px}
+.cwrap{position:relative;width:100%;aspect-ratio:1;margin-top:10px;border-radius:14px;overflow:hidden;background:#fff;touch-action:none;cursor:grab;border:1px solid var(--line)}
+.cwrap canvas{width:100%;height:100%;display:block}
+.cwrap .mask{position:absolute;inset:0;pointer-events:none;border-radius:50%;box-shadow:0 0 0 999px #ffffffb3;display:none}
+.cwrap.round .mask{display:block}
+.zrow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.zrow input{flex:1;accent-color:var(--accent);height:32px}
+.zrow span{font-size:20px;color:var(--mute);width:20px;text-align:center}
+.cquick{display:flex;gap:8px;margin-top:8px}
+.cquick .btn{flex:1;min-height:38px;font-size:13px}
+</style>
+<div id="crop" hidden role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="cbox">
+    <h2 id="cTitle">จัดรูป</h2>
+    <p class="hint" style="margin:0">ลากรูปเพื่อเลื่อน · เลื่อนแถบหรือใช้สองนิ้วเพื่อซูม</p>
+    <div class="cwrap" id="cWrap"><canvas id="cCan" width="800" height="800"></canvas><div class="mask"></div></div>
+    <div class="zrow"><span>−</span><input type="range" id="cZoom" min="0" max="1000" value="0" aria-label="ซูม"><span>+</span></div>
+    <div class="cquick"><button class="btn" id="cFit">พอดีรูป</button><button class="btn" id="cFill">เต็มกรอบ</button><button class="btn" id="cCenter">กลางรูป</button></div>
+    <div class="sfoot"><button class="btn" id="cNo">ยกเลิก</button><button class="btn pri" id="cOk">ใช้รูปนี้</button></div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
 {
 const OWNER = "MewNamtip", REPO = "mewnamtip.github.io", BRANCH = "main";
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 const DEF_CATS = ["Base · รองพื้นและแป้ง","Cheeks · บลัชออนและคอนทัวร์","Eyes · แต่งตา","Lips · ลิปสติกและลิปกลอส"];
-const ICONS = {tiktok: "../icons/tiktok.png", instagram: "../icons/instagram.png", lemon8: "../icons/lemon8.png"};
+const ICONS = {tiktok: "../icons/tiktok.png", instagram: "../icons/instagram.png", lemon8: "../icons/lemon8.png", line: "../icons/line.png"};
 const ACCENTS = ["#e8a0b4","#d9708f","#c9a27e","#b9a6d9","#8fb5a6","#1f1a1c"];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -327,6 +355,43 @@ const readImage = (file, mode) => new Promise((res, rej) => {
   im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("img")); };
   im.src = url;
 });
+// ---------- cropper: zoom + drag ----------
+const loadImg = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+const openCrop = (src, {round = false} = {}) => new Promise(async (resolve) => {
+  let im; try { im = await loadImg(src); } catch (e) { resolve(null); return; }
+  const S = 800, can = $("cCan"), g = can.getContext("2d"), wrap = $("cWrap"), zr = $("cZoom");
+  wrap.classList.toggle("round", round);
+  const w = im.naturalWidth, h = im.naturalHeight;
+  const fit = Math.min(S * 0.86 / w, S * 0.86 / h), fill = Math.max(S / w, S / h);
+  const minS = Math.min(fit, fill) * 0.6, maxS = fill * 5;
+  let sc = (round || Math.abs(w - h) < 2) ? fill : fit, cx = 0, cy = 0;            // cx,cy = image centre offset from canvas centre (output px)
+  const toR = v => Math.round(1000 * Math.log(v / minS) / Math.log(maxS / minS));
+  const fromR = r => minS * Math.pow(maxS / minS, r / 1000);
+  const draw = () => { g.fillStyle = "#fff"; g.fillRect(0, 0, S, S); g.imageSmoothingQuality = "high"; const dw = w * sc, dh = h * sc; g.drawImage(im, S / 2 + cx - dw / 2, S / 2 + cy - dh / 2, dw, dh); zr.value = toR(sc); };
+  const zoomTo = (ns, px = S / 2, py = S / 2) => { ns = Math.min(maxS, Math.max(minS, ns)); const k = ns / sc; cx = px - S / 2 - (px - S / 2 - cx) * k; cy = py - S / 2 - (py - S / 2 - cy) * k; sc = ns; draw(); };
+  const pts = new Map(); let last = null, pinch = null;
+  const ratio = () => S / wrap.getBoundingClientRect().width;
+  const pos = e => { const r = wrap.getBoundingClientRect(); return [(e.clientX - r.left) * ratio(), (e.clientY - r.top) * ratio()]; };
+  wrap.onpointerdown = e => { wrap.setPointerCapture(e.pointerId); pts.set(e.pointerId, pos(e)); last = pos(e); pinch = null; };
+  wrap.onpointermove = e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, pos(e));
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      if (pinch) { cx += m[0] - pinch.m[0]; cy += m[1] - pinch.m[1]; zoomTo(sc * d / pinch.d, m[0], m[1]); } pinch = {d, m}; return; }
+    const p = pos(e); cx += p[0] - last[0]; cy += p[1] - last[1]; last = p; draw();
+  };
+  wrap.onpointerup = wrap.onpointercancel = e => { pts.delete(e.pointerId); pinch = null; if (pts.size === 1) last = [...pts.values()][0]; };
+  wrap.onwheel = e => { e.preventDefault(); const p = pos(e); zoomTo(sc * Math.exp(-e.deltaY * 0.0015), p[0], p[1]); };
+  zr.oninput = () => zoomTo(fromR(+zr.value));
+  $("cFit").onclick = () => { sc = fit; cx = cy = 0; draw(); };
+  $("cFill").onclick = () => { sc = fill; cx = cy = 0; draw(); };
+  $("cCenter").onclick = () => { cx = cy = 0; draw(); };
+  const done = v => { $("crop").hidden = true; resolve(v); };
+  $("cNo").onclick = () => done(null);
+  $("cOk").onclick = () => done(can.toDataURL("image/jpeg", 0.88));
+  draw(); $("crop").hidden = false;
+});
+const fileURL = f => URL.createObjectURL(f);
+
 const iconOf = (l, u) => { const k = Object.keys(ICONS).find(k => (String(l || "") + String(u || "")).toLowerCase().replace(/\s/g, "").includes(k)); return k ? ICONS[k] : ""; };
 
 // ---------- tabs ----------
@@ -363,14 +428,13 @@ if (window.Sortable) new Sortable($("plist"), {handle: ".handle", animation: 150
 const editItem = idx => {
   const isNew = idx < 0;
   const it = isNew ? {category: ifilter !== "all" ? ifilter : profile.categories[0], name: "", image: "", shopee: "", tiktok: "", other_name: "", other_url: "", note: ""} : {...items[idx]};
-  let mode = "fit";
   const box = $("sbox");
   box.innerHTML = `
     <div class="shead"><h2 id="sTitle">${isNew ? "เพิ่มของ" : "แก้ของ"}</h2><button class="ico" id="sClose" aria-label="ปิด">✕</button></div>
     <div class="imgpick"><div class="thumb" id="iThumb"></div>
-      <div><label class="btn" style="cursor:pointer">เลือกรูป<input type="file" accept="image/*" id="iFile" hidden></label>
-      <div class="seg" id="iMode"><button data-m="fit" aria-pressed="true">พอดีรูป</button><button data-m="fill" aria-pressed="false">เต็มกรอบ</button></div>
-      <p class="hint">พอดีรูป = เห็นของทั้งชิ้นบนพื้นขาว</p></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><label class="btn" style="cursor:pointer">เลือกรูปใหม่<input type="file" accept="image/*" id="iFile" hidden></label>
+      <button class="btn" id="iAdj" ${it.image ? "" : "hidden"}>ซูม / เลื่อนรูป</button>
+      <p class="hint" style="margin:0">เลือกรูปแล้วซูม ลากจัดตำแหน่งได้</p></div></div>
     <label class="f">ชื่อสินค้า<input id="iName" value="${esc(it.name)}" placeholder="เช่น Maybelline Fit Me คอนซีลเลอร์"></label>
     <label class="f">หมวด<select id="iCat">${profile.categories.map(c => `<option ${c === it.category ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
     <label class="f">หมายเหตุสั้นๆ (เบอร์สี / รีวิวสั้น)<input id="iNote" value="${esc(it.note)}" placeholder="เช่น สี 02 เนื้อแมท ติดทน"></label>
@@ -387,14 +451,16 @@ const editItem = idx => {
     <div class="sfoot">${isNew ? "" : `<button class="btn danger" id="iDel">ลบ</button>`}<button class="btn pri" id="iOk">${isNew ? "เพิ่ม" : "ตกลง"}</button></div>`;
   const setThumb = () => { const s = imgSrc(it.image); $("iThumb").style.backgroundImage = s ? `url('${s}')` : ""; $("iThumb").textContent = s ? "" : "ยังไม่มีรูป"; };
   setThumb();
-  let lastFile = null;
-  const apply = async () => {
-    if (!lastFile) return;
-    try { const data = await readImage(lastFile, mode); const p = `images/${slug($("iName").value || lastFile.name)}-${Date.now().toString(36)}.jpg`; pending[p] = data; it.image = p; setThumb(); }
-    catch (e) { $("iErr").textContent = "เปิดรูปนี้ไม่ได้ ลองรูปอื่น"; }
+  let srcOrig = null; // รูปต้นฉบับที่เลือกล่าสุด ใช้ซูมซ้ำได้โดยไม่เสียความคม
+  const useCrop = async src => {
+    const data = await openCrop(src);
+    if (!data) return;
+    const p = `images/${slug($("iName").value || "item")}-${Date.now().toString(36)}.jpg`;
+    if (it.image && pending[it.image] && it.image !== p) delete pending[it.image];
+    pending[p] = data; it.image = p; setThumb(); $("iAdj").hidden = false;
   };
-  $("iFile").addEventListener("change", e => { lastFile = e.target.files[0]; apply(); });
-  $("iMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; $("iMode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); apply(); });
+  $("iFile").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; srcOrig = fileURL(f); useCrop(srcOrig).catch(() => $("iErr").textContent = "เปิดรูปนี้ไม่ได้ ลองรูปอื่น"); e.target.value = ""; });
+  $("iAdj").addEventListener("click", () => useCrop(srcOrig || imgSrc(it.image)));
   $("sClose").addEventListener("click", closeSheet);
   $("iOk").addEventListener("click", () => {
     const v = id => $(id).value.trim();
@@ -436,8 +502,13 @@ const renderProfile = () => {
 }));
 $("avFile").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
-  try { const d = await readImage(f, "fill"); const p = `images/avatar-${Date.now().toString(36)}.jpg`; pending[p] = d; profile.avatar = p; touch(); renderProfile(); } catch (er) {}
+  try { const d = await openCrop(fileURL(f), {round: true}); if (d) { const p = `images/avatar-${Date.now().toString(36)}.jpg`; pending[p] = d; profile.avatar = p; touch(); renderProfile(); } } catch (er) {}
   e.target.value = "";
+});
+$("avAdj").addEventListener("click", async () => {
+  if (!profile.avatar) { $("avFile").click(); return; }
+  const d = await openCrop(imgSrc(profile.avatar), {round: true});
+  if (d) { const p = `images/avatar-${Date.now().toString(36)}.jpg`; pending[p] = d; profile.avatar = p; touch(); renderProfile(); }
 });
 $("avDel").addEventListener("click", () => { profile.avatar = ""; touch(); renderProfile(); });
 $("slist").addEventListener("click", e => { const t = e.target.closest("[data-s]"); if (t) editSoc(+t.dataset.s); });
