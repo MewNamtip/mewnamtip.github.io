@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mew Namtip ✦ ของที่ใช้จริง</title>
+<title>Mew's Picks ♡ ป้ายยาของที่ใช้</title>
 <meta name="description" content="ความสวยสร้างได้ ไม่ยากเลย · รวมของที่ใช้จริง ดีจริง พร้อมลิงก์ Shopee และ TikTok Shop">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mew Namtip ✦ ของที่ใช้จริง">
+<meta property="og:title" content="Mew's Picks ♡ ป้ายยาของที่ใช้">
 <meta property="og:description" content="แปะเฉพาะของที่ใช้จริง ดีจริง ไม่ดีไม่ปัก จบ 🤍">
 <meta property="og:url" content="https://mewnamtip.github.io/">
 <meta property="og:image" content="https://mewnamtip.github.io/images/avatar-mew.jpg">
@@ -253,7 +253,7 @@ const getJSON = p => fetch(p + "?v=" + Date.now(), {cache: "no-store"}).then(r =
 const applyProfile = p => {
   p = p || {};
   const name = p.name || "Mew Namtip";
-  $("name").textContent = name; document.title = name + " ✦ ของที่ใช้จริง";
+  $("name").textContent = name; document.title = p.title || "Mew's Picks ♡ ป้ายยาของที่ใช้";
   $("bio").textContent = p.bio || "";
   if (p.avatar) { $("av").style.backgroundImage = `url("${bust(p.avatar).replace(/"/g, "%22")}")`; $("av").textContent = ""; }
   else $("av").textContent = name.trim().charAt(0).toUpperCase();
