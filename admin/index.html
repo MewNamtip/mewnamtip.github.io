@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>แก้ไขหน้าเว็บ · mewnamtip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&family=Great+Vibes&family=Pinyon+Script&family=Allura&family=Parisienne&family=Italiana&family=Cinzel:wght@500&family=Bodoni+Moda:ital,wght@1,500&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f3f4;--card:#fff;--ink:#1f1a1c;--mute:#8f8488;--line:#ece4e7;--rose:#e8a0b4;--accent:#d9708f;--ok:#2f9e6e;--bad:#d9534f}
 *{box-sizing:border-box;min-width:0}
@@ -121,7 +121,14 @@ label.f textarea{min-height:76px;resize:vertical}
       <h2>ชื่อและ bio</h2>
       <label class="f">ชื่อ<input id="pName" maxlength="60"></label>
       <label class="f">bio ใต้ชื่อ<textarea id="pBio" maxlength="200"></textarea></label>
+      <label class="f">ลายเซ็นท้ายหน้า<input id="pSign" maxlength="40" placeholder="with love, Mew ✦"></label>
       <label class="f">ข้อความท้ายหน้า<textarea id="pFoot" maxlength="200"></textarea></label>
+    </div>
+    <div class="card">
+      <h2>ปุ่มลิงก์ใหญ่</h2>
+      <p class="hint">ปุ่มเต็มความกว้างใต้ช่องทาง เช่น ✨ รีวิวล่าสุด, 💌 ติดต่องาน, 🛍️ ร้านของฉัน ใส่อิโมจิในชื่อได้</p>
+      <ul class="plist" id="llist"></ul>
+      <button class="btn add" id="addLink">+ เพิ่มปุ่มลิงก์</button>
     </div>
     <div class="card">
       <h2>ปุ่มช่องทาง</h2>
@@ -140,10 +147,35 @@ label.f textarea{min-height:76px;resize:vertical}
   .sw button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
   .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
   .sw input{width:44px;height:44px;border:0;padding:0;background:none}
-  .crow{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fonts button{min-height:70px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);padding:6px;overflow:hidden;white-space:nowrap}
+.fonts button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.presets button{border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.presets button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.presets i{display:flex;gap:3px}.presets i b{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px #0002}
+.cpick{display:grid;gap:8px}
+.cpick label{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;font-size:15px}
+.cpick input{margin-left:auto;width:52px;height:36px;border:0;padding:0;background:none}
+.cpick code{font-size:12px;color:var(--mute)}
+.crow{display:flex;align-items:center;gap:8px;margin-top:8px}
   .crow input{flex:1;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-size:16px}
   </style>
   <section class="panel" id="p-look" hidden>
+    <div class="card">
+      <h2>ฟอนต์ชื่อ</h2>
+      <div class="fonts" id="oFont"></div>
+    </div>
+    <div class="card">
+      <h2>ชุดสี</h2>
+      <div class="presets" id="oPreset"></div>
+      <h2 style="margin-top:18px">ปรับสีเอง</h2>
+      <div class="cpick" id="oColors"></div>
+    </div>
+    <div class="card">
+      <h2>ปุ่มร้านค้า</h2>
+      <div class="opts" id="oBtn"></div>
+    </div>
     <div class="card">
       <h2>รูปแบบการเรียงของ</h2>
       <div class="opts" id="oLayout"></div>
@@ -157,13 +189,8 @@ label.f textarea{min-height:76px;resize:vertical}
       <div class="opts" id="oSocial" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
     </div>
     <div class="card">
-      <h2>สีธีม</h2>
-      <div class="sw" id="oAccent"></div>
-      <p class="hint">ใช้กับวงรอบรูปโปรไฟล์และจุดเล็กๆ ในหน้า</p>
-    </div>
-    <div class="card">
       <h2>หมวด</h2>
-      <p class="hint">เปลี่ยนชื่อหมวดได้ ของในหมวดนั้นจะย้ายตามเอง หมวดที่ไม่มีของจะซ่อนในหน้าเว็บ</p>
+      <p class="hint">เขียนแบบ <b>English · ไทย</b> เช่น Lips · ลิปสติกและลิปกลอส (คำอังกฤษขึ้นปุ่มหมวด คำไทยขึ้นใต้หัวข้อ) เปลี่ยนชื่อแล้วของย้ายตามเอง หมวดที่ไม่มีของจะซ่อนในหน้าเว็บ</p>
       <div id="clist"></div>
       <button class="btn add" id="addCat">+ เพิ่มหมวด</button>
     </div>
@@ -200,6 +227,8 @@ label.f textarea{min-height:76px;resize:vertical}
 .sfoot .btn{flex:1}
 .confirm{margin-top:12px;padding:12px;border-radius:12px;background:#fdf0f0;color:var(--bad);font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .confirm[hidden]{display:none}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--accent)}
 </style>
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sTitle">
   <div class="box" id="sbox"></div>
@@ -210,7 +239,7 @@ label.f textarea{min-height:76px;resize:vertical}
 {
 const OWNER = "MewNamtip", REPO = "mewnamtip.github.io", BRANCH = "main";
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
-const DEF_CATS = ["ตา","หน้า","ปาก","ผม","อื่นๆ"];
+const DEF_CATS = ["Base · รองพื้นและแป้ง","Cheeks · บลัชออนและคอนทัวร์","Eyes · แต่งตา","Lips · ลิปสติกและลิปกลอส"];
 const ICONS = {tiktok: "../icons/tiktok.png", instagram: "../icons/instagram.png", lemon8: "../icons/lemon8.png"};
 const ACCENTS = ["#e8a0b4","#d9708f","#c9a27e","#b9a6d9","#8fb5a6","#1f1a1c"];
 const $ = id => document.getElementById(id);
@@ -253,8 +282,8 @@ const load = async () => {
   const [pt, it] = await Promise.all([getFile("data/profile.json"), getFile("data/products.json")]);
   profile = JSON.parse(pt); items = JSON.parse(it);
   if (!Array.isArray(profile.categories) || !profile.categories.length) profile.categories = DEF_CATS.slice();
-  profile.theme = Object.assign({layout: "grid2", shape: "rounded", social: "pill", accent: "#e8a0b4"}, profile.theme || {});
-  profile.socials = profile.socials || [];
+  profile.theme = Object.assign({layout: "grid2", shape: "rounded", social: "pill", accent: "#e8a0b4", bg: "#ffffff", ink: "#1f1a1c", btn: "outline", font: "vibes"}, profile.theme || {});
+  profile.socials = profile.socials || []; profile.links = profile.links || [];
   pending = {}; dirty = false;
   $("connect").hidden = true; $("app").hidden = false; $("bar").hidden = false;
   renderAll(); setStatus("ยังไม่มีอะไรเปลี่ยน");
@@ -316,7 +345,7 @@ const renderItems = () => {
   $("plist").innerHTML = items.map((it, i) => ({it, i})).filter(({it}) => ifilter === "all" || it.category === ifilter).map(({it, i}) => {
     const src = imgSrc(it.image);
     const shops = [it.shopee && "Shopee", it.tiktok && "TikTok", it.other_url && (it.other_name || "ร้านอื่น")].filter(Boolean);
-    return `<li class="pitem" data-i="${i}"><button class="ico handle" aria-label="ลากเพื่อเรียง">⋮⋮</button><div class="thumb" style="${src ? `background-image:url('${esc(src)}')` : ""}">${src ? "" : esc((it.name || "?").charAt(0))}</div><div class="meta" data-edit="${i}"><b>${esc(it.name || "(ยังไม่มีชื่อ)")}</b><span><span class="pill">${esc(it.category || "-")}</span>${esc(shops.join(" · ") || "ยังไม่มีลิงก์")}</span></div><button class="ico" data-edit="${i}" aria-label="แก้">✎</button></li>`;
+    return `<li class="pitem" data-i="${i}"><button class="ico handle" aria-label="ลากเพื่อเรียง">⋮⋮</button><div class="thumb" style="${src ? `background-image:url('${esc(src)}')` : ""}">${src ? "" : esc((it.name || "?").charAt(0))}</div><div class="meta" data-edit="${i}"><b>${it.fav ? `<span style="color:#d6b77c">★</span> ` : ""}${esc(it.name || "(ยังไม่มีชื่อ)")}</b><span><span class="pill">${esc(it.category || "-")}</span>${esc(shops.join(" · ") || "ยังไม่มีลิงก์")}</span></div><button class="ico" data-edit="${i}" aria-label="แก้">✎</button></li>`;
   }).join("") || `<li class="hint" style="text-align:center;padding:30px">ยังไม่มีของในหมวดนี้</li>`;
 };
 $("ifilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ifilter = b.dataset.c; renderItems(); });
@@ -345,6 +374,10 @@ const editItem = idx => {
     <label class="f">ชื่อสินค้า<input id="iName" value="${esc(it.name)}" placeholder="เช่น Maybelline Fit Me คอนซีลเลอร์"></label>
     <label class="f">หมวด<select id="iCat">${profile.categories.map(c => `<option ${c === it.category ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
     <label class="f">หมายเหตุสั้นๆ (เบอร์สี / รีวิวสั้น)<input id="iNote" value="${esc(it.note)}" placeholder="เช่น สี 02 เนื้อแมท ติดทน"></label>
+    <label class="chk"><input type="checkbox" id="iFav" ${it.fav ? "checked" : ""}> ★ ของรัก (ขึ้นแถว Holy Grails ด้านบน)</label>
+    <div class="row2"><label class="f">ป้ายบนรูป (ไม่ใส่ก็ได้)<input id="iBadge" value="${esc(it.badge || "")}" list="badgeList" maxlength="14" placeholder="NEW / HOT / ลดราคา"></label>
+    <label class="f">โค้ดส่วนลด (ไม่ใส่ก็ได้)<input id="iCode" value="${esc(it.code || "")}" maxlength="30" placeholder="เช่น MEW10"></label></div>
+    <datalist id="badgeList"><option>NEW</option><option>HOT</option><option>ลดราคา</option><option>ใช้ประจำ</option><option>ของมันต้องมี</option><option>Best Seller</option></datalist>
     <label class="f">ลิงก์ Shopee<input id="iShopee" value="${esc(it.shopee)}" inputmode="url" placeholder="https://s.shopee.co.th/…"></label>
     <label class="f">ลิงก์ TikTok Shop<input id="iTiktok" value="${esc(it.tiktok)}" inputmode="url" placeholder="https://vt.tiktok.com/…"></label>
     <div class="row2"><label class="f">ร้านอื่น (ชื่อ)<input id="iOn" value="${esc(it.other_name)}" placeholder="Sephora / Lazada"></label>
@@ -368,7 +401,7 @@ const editItem = idx => {
     if (!v("iName")) { $("iErr").textContent = "ใส่ชื่อสินค้าก่อนนะ"; return; }
     const bad = ["iShopee", "iTiktok", "iOu"].find(id => v(id) && !/^https?:\/\//i.test(v(id)));
     if (bad) { $("iErr").textContent = "ลิงก์ต้องขึ้นต้นด้วย https://"; return; }
-    Object.assign(it, {name: v("iName"), category: $("iCat").value, note: v("iNote"), shopee: v("iShopee"), tiktok: v("iTiktok"), other_name: v("iOn"), other_url: v("iOu")});
+    Object.assign(it, {name: v("iName"), category: $("iCat").value, note: v("iNote"), fav: $("iFav").checked, badge: v("iBadge"), code: v("iCode"), shopee: v("iShopee"), tiktok: v("iTiktok"), other_name: v("iOn"), other_url: v("iOu")});
     if (isNew) items.unshift(it); else items[idx] = it;
     touch(); closeSheet(); renderItems();
   });
@@ -390,14 +423,16 @@ const renderProfile = () => {
   a.style.backgroundImage = s ? `url('${s}')` : ""; a.textContent = s ? "" : (profile.name || "m").charAt(0);
   if (document.activeElement !== $("pName")) $("pName").value = profile.name || "";
   if (document.activeElement !== $("pBio")) $("pBio").value = profile.bio || "";
+  if (document.activeElement !== $("pSign")) $("pSign").value = profile.sign ?? "with love, Mew ✦";
+  $("llist").innerHTML = profile.links.map((x, i) => `<li class="pitem" data-i="${i}"><button class="ico handle" aria-label="ลากเพื่อย้าย">⋮⋮</button><div class="meta" data-l="${i}"><b>${esc(x.title)}</b><span>${esc(x.url)}</span></div><button class="ico" data-l="${i}" aria-label="แก้">✎</button></li>`).join("") || `<li class="hint">ยังไม่มีปุ่ม</li>`;
   if (document.activeElement !== $("pFoot")) $("pFoot").value = profile.footer ?? "บางลิงก์เป็นลิงก์ affiliate อาจได้ค่าคอมเล็กน้อยเมื่อสั่งซื้อ โดยราคาที่จ่ายเท่าเดิม";
   $("slist").innerHTML = profile.socials.map((x, i) => {
     const ic = iconOf(x.label, x.url);
     return `<li class="pitem" data-i="${i}"><button class="ico handle" aria-label="ลากเพื่อย้าย">⋮⋮</button><div class="thumb" style="width:40px;height:40px;border-radius:10px;${ic ? `background-image:url('${ic}')` : ""}">${ic ? "" : "🔗"}</div><div class="meta" data-s="${i}"><b>${esc(x.label)} <span style="color:var(--mute);font-size:13px">${esc(x.sub || "")}</span></b><span>${esc(x.url)}</span></div><button class="ico" data-s="${i}" aria-label="แก้">✎</button></li>`;
   }).join("");
 };
-["pName", "pBio", "pFoot"].forEach(id => $(id).addEventListener("input", () => {
-  profile[{pName: "name", pBio: "bio", pFoot: "footer"}[id]] = $(id).value; touch();
+["pName", "pBio", "pFoot", "pSign"].forEach(id => $(id).addEventListener("input", () => {
+  profile[{pName: "name", pBio: "bio", pFoot: "footer", pSign: "sign"}[id]] = $(id).value; touch();
 }));
 $("avFile").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
@@ -438,6 +473,38 @@ const editSoc = idx => {
   openSheet();
 };
 
+$("llist").addEventListener("click", e => { const t = e.target.closest("[data-l]"); if (t) editLink(+t.dataset.l); });
+$("addLink").addEventListener("click", () => editLink(-1));
+if (window.Sortable) new Sortable($("llist"), {handle: ".handle", animation: 150, onEnd: ev => {
+  if (ev.oldIndex === ev.newIndex) return;
+  const [m] = profile.links.splice(ev.oldIndex, 1); profile.links.splice(ev.newIndex, 0, m); touch(); renderProfile();
+}});
+const editLink = idx => {
+  const isNew = idx < 0; const x = isNew ? {title: "", url: ""} : {...profile.links[idx]};
+  $("sbox").innerHTML = `
+    <div class="shead"><h2 id="sTitle">${isNew ? "เพิ่มปุ่มลิงก์" : "แก้ปุ่มลิงก์"}</h2><button class="ico" id="sClose" aria-label="ปิด">✕</button></div>
+    <label class="f">ข้อความบนปุ่ม<input id="lT" value="${esc(x.title)}" placeholder="เช่น ✨ คลิปรีวิวล่าสุด"></label>
+    <label class="f">ลิงก์<input id="lU" value="${esc(x.url)}" inputmode="url" placeholder="https://…"></label>
+    <div class="err" id="lErr"></div>
+    <div class="confirm" id="lConf" hidden>ลบปุ่มนี้? <button class="btn danger" id="lYes">ลบเลย</button><button class="btn" id="lNo">ไม่ลบ</button></div>
+    <div class="sfoot">${isNew ? "" : `<button class="btn danger" id="lDel">ลบ</button>`}<button class="btn pri" id="lOk">${isNew ? "เพิ่ม" : "ตกลง"}</button></div>`;
+  $("sClose").addEventListener("click", closeSheet);
+  $("lOk").addEventListener("click", () => {
+    const t = $("lT").value.trim(), u = $("lU").value.trim();
+    if (!t) { $("lErr").textContent = "ใส่ข้อความบนปุ่มก่อนนะ"; return; }
+    if (!/^https?:\/\//i.test(u)) { $("lErr").textContent = "ลิงก์ต้องขึ้นต้นด้วย https://"; return; }
+    Object.assign(x, {title: t, url: u});
+    if (isNew) profile.links.push(x); else profile.links[idx] = x;
+    touch(); closeSheet(); renderProfile();
+  });
+  if (!isNew) {
+    $("lDel").addEventListener("click", () => $("lConf").hidden = false);
+    $("lNo").addEventListener("click", () => $("lConf").hidden = true);
+    $("lYes").addEventListener("click", () => { profile.links.splice(idx, 1); touch(); closeSheet(); renderProfile(); });
+  }
+  openSheet();
+};
+
 // ---------- look ----------
 const box = "fill:none;stroke:currentColor;stroke-width:2";
 const LAYOUTS = [
@@ -455,12 +522,24 @@ const opts = (el, list, key) => {
   $(el).innerHTML = list.map(([v, l, svg]) => `<button class="opt" data-v="${v}" aria-pressed="${profile.theme[key] === v}">${svg}${l}</button>`).join("");
   $(el).onclick = e => { const b = e.target.closest("button"); if (!b) return; profile.theme[key] = b.dataset.v; touch(); renderLook(); };
 };
+const FONTS = [["vibes", 'normal 400 30px "Great Vibes"'], ["pinyon", 'normal 400 24px "Pinyon Script"'], ["allura", 'normal 400 32px "Allura"'], ["parisienne", 'normal 400 24px "Parisienne"'],
+  ["italiana", 'normal 400 20px "Italiana"', "uppercase", ".08em"], ["cinzel", 'normal 500 16px "Cinzel"', "uppercase", ".12em"], ["bodoni", 'italic 500 22px "Bodoni Moda"'], ["cormorant", 'italic 600 26px "Cormorant Garamond"'], ["kanit", 'normal 500 19px "Kanit"']];
+const PRESETS = [["Clean White", "#ffffff", "#1f1a1c", "#e8a0b4"], ["Blush", "#fff4f6", "#3a2a30", "#e58fa8"], ["Champagne", "#fbf7f0", "#2b241c", "#c9a27e"],
+  ["Lavender", "#f8f5fd", "#2a2535", "#a993d6"], ["Mint Milk", "#f5faf7", "#1f2a25", "#8fbfa6"], ["Noir Glam", "#151214", "#f6eef0", "#e8b4c4"]];
+const BTNS = [["outline", "เส้นขอบ", `<svg viewBox="0 0 56 44"><rect x="6" y="14" width="44" height="16" rx="6" style="${box}"/></svg>`],
+  ["soft", "สีอ่อนนุ่ม", `<svg viewBox="0 0 56 44"><rect x="6" y="14" width="44" height="16" rx="6" fill="currentColor" opacity=".25"/></svg>`],
+  ["filled", "ทึบเข้ม", `<svg viewBox="0 0 56 44"><rect x="6" y="14" width="44" height="16" rx="6" fill="currentColor"/></svg>`]];
 const renderLook = () => {
-  opts("oLayout", LAYOUTS, "layout"); opts("oShape", SHAPES, "shape"); opts("oSocial", SOCIALS, "social");
-  const a = profile.theme.accent;
-  $("oAccent").innerHTML = ACCENTS.map(c => `<button style="background:${c}" data-c="${c}" aria-pressed="${c === a}" aria-label="สี ${c}"></button>`).join("") + `<input type="color" id="accPick" value="${/^#[0-9a-f]{6}$/i.test(a) ? a : "#e8a0b4"}" aria-label="เลือกสีเอง">`;
-  $("oAccent").onclick = e => { const b = e.target.closest("button"); if (!b) return; profile.theme.accent = b.dataset.c; touch(); renderLook(); };
-  $("accPick").onchange = e => { profile.theme.accent = e.target.value; touch(); renderLook(); };
+  opts("oLayout", LAYOUTS, "layout"); opts("oShape", SHAPES, "shape"); opts("oSocial", SOCIALS, "social"); opts("oBtn", BTNS, "btn");
+  const T = profile.theme, nm = esc(profile.name || "Mew Namtip");
+  $("oFont").innerHTML = FONTS.map(([k, f, ca, ls]) => `<button data-f="${k}" aria-pressed="${T.font === k}" style="font:${esc(f)};text-transform:${ca || "none"};letter-spacing:${ls || 0}">${nm}</button>`).join("");
+  $("oFont").onclick = e => { const b = e.target.closest("button"); if (!b) return; T.font = b.dataset.f; touch(); renderLook(); };
+  $("oPreset").innerHTML = PRESETS.map(([n, bg, ink, ac], i) => `<button data-p="${i}" style="background:${bg};color:${ink}" aria-pressed="${T.bg === bg && T.ink === ink && T.accent === ac}"><i><b style="background:${bg}"></b><b style="background:${ac}"></b><b style="background:${ink}"></b></i>${n}</button>`).join("");
+  $("oPreset").onclick = e => { const b = e.target.closest("button"); if (!b) return; const [, bg, ink, ac] = PRESETS[+b.dataset.p]; Object.assign(T, {bg, ink, accent: ac}); touch(); renderLook(); };
+  const hx = (c, d) => /^#[0-9a-f]{6}$/i.test(c || "") ? c : d;
+  $("oColors").innerHTML = [["accent", "สีหลัก (วงรูป ป้าย ไฮไลต์)", "#e8a0b4"], ["bg", "สีพื้นหลัง", "#ffffff"], ["ink", "สีตัวอักษร", "#1f1a1c"]].map(([k, l, d]) => `<label>${l}<code>${hx(T[k], d)}</code><input type="color" data-k="${k}" value="${hx(T[k], d)}"></label>`).join("");
+  $("oColors").oninput = e => { const k = e.target.dataset.k; if (!k) return; T[k] = e.target.value; e.target.previousElementSibling.textContent = e.target.value; touch(); };
+  $("oColors").onchange = () => renderLook();
   $("clist").innerHTML = profile.categories.map((c, i) => `<div class="crow" data-i="${i}"><button class="ico" data-up="${i}" aria-label="เลื่อนขึ้น" ${i ? "" : "disabled"}>↑</button><input value="${esc(c)}" data-old="${esc(c)}" aria-label="ชื่อหมวด"><span class="hint" style="margin:0;width:44px;text-align:center">${items.filter(x => x.category === c).length} ชิ้น</span><button class="ico" data-del="${i}" aria-label="ลบหมวด">✕</button></div>`).join("");
 };
 $("clist").addEventListener("change", e => {
