@@ -9,6 +9,8 @@
 <meta property="og:title" content="Mew Namtip ✦ ของที่ใช้จริง">
 <meta property="og:description" content="แปะเฉพาะของที่ใช้จริง ดีจริง ไม่ดีไม่ปัก จบ 🤍">
 <meta property="og:url" content="https://mewnamtip.github.io/">
+<meta property="og:image" content="https://mewnamtip.github.io/images/avatar-mew.jpg">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fdf0f4'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23e8a0b4' font-family='serif' font-style='italic'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .fab{position:fixed;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);display:grid;place-items:center;box-shadow:0 4px 14px #0000000f;transition:opacity .25s,transform .25s}
 .fab svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#share{top:calc(12px + env(safe-area-inset-top));right:max(12px,calc(50% - 268px))}
+#share{position:absolute;top:calc(12px + env(safe-area-inset-top));right:max(12px,calc(50% - 268px))}
 #top{bottom:calc(18px + env(safe-area-inset-bottom));right:max(16px,calc(50% - 264px));opacity:0;transform:translateY(12px);pointer-events:none}
 #top.on{opacity:1;transform:none;pointer-events:auto}
 #toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9;transform:translate(-50%,10px);padding:9px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;opacity:0;pointer-events:none;transition:.25s}
@@ -60,6 +62,7 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 .soc a:active{transform:scale(.96)}
 .soc a:hover{background:var(--soft)}
 .soc .ic{width:20px;height:20px;border-radius:6px;margin-right:7px;flex:none}
+.soc svg.ic{padding:3px;color:#fff}
 .soc small{color:var(--mute);margin-left:5px;font-size:12px}
 .s-icon .soc{gap:14px}
 .s-icon .soc a.has-ic{padding:0;border:0;background:none;box-shadow:none;min-height:0;flex-direction:column;font-size:11px;color:var(--mute);gap:5px;min-width:56px}
@@ -108,8 +111,8 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 </style>
 <section class="tools" aria-label="ค้นหาและหมวด">
   <div class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-  <input id="q" type="search" placeholder="ค้นหา เช่น บลัช, ลิป, คิ้ว" aria-label="ค้นหาสินค้า"></div>
-  <div class="cats" id="cats" aria-label="ไปที่หมวด"></div>
+  <input id="q" type="search" placeholder="อยากหาอะไร พิมพ์เลย เช่น บลัช ลิป คิ้ว" aria-label="ค้นหาสินค้า" enterkeyhint="search" autocomplete="off"></div>
+  <div class="cats" id="cats" role="toolbar" aria-label="เลือกหมวด"></div>
 </section>
 
 <style>
@@ -119,22 +122,24 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 .sec .th{font-size:13px;color:var(--mute);margin-top:3px;letter-spacing:.04em}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
 .item{display:flex;flex-direction:column;position:relative}
-.ph{position:relative;aspect-ratio:1;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px #0000000a;overflow:hidden;display:grid;place-items:center;margin-bottom:10px}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.ph{position:relative;aspect-ratio:1/1;width:100%;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px #0000000a;overflow:hidden;display:grid;place-items:center;margin-bottom:10px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;background:#fff;transition:transform .35s}
 .item:hover .ph img{transform:scale(1.04)}
 .ph span{font:italic 600 42px "Cormorant Garamond",serif;color:var(--rose)}
 .badge{position:absolute;top:8px;left:8px;padding:2px 9px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:400;letter-spacing:.04em}
 .star{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--gold);font-size:12px;box-shadow:0 2px 6px #0000001a}
-.item h3{margin:0;font-size:15px;line-height:1.35;font-weight:400}
+.item h3{margin:0;font-size:15px;line-height:1.35;font-weight:400;overflow-wrap:anywhere}
 .item p{margin:3px 0 10px;color:var(--mute);font-size:13px;line-height:1.45}
 .code{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin:-4px 0 10px;padding:3px 10px;border:1px dashed var(--rose);border-radius:8px;background:var(--soft);font-size:12px;font-weight:400}
 .code::after{content:"คัดลอก";color:var(--mute);font-weight:300}
 .btns{display:flex;flex-direction:column;gap:6px;margin-top:auto}
-.btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;font-size:14px;font-weight:400;transition:background .2s,transform .15s}
+.btn{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 12px;line-height:1.2;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;font-size:14px;font-weight:400;transition:background .2s,transform .15s}
 .btn:hover{background:var(--soft)}
 .btn:active{transform:scale(.97)}
 .btn i{width:8px;height:8px;border-radius:50%;flex:none}
-.btn em{margin-left:auto;font-style:normal;opacity:.5}
+.btn em{margin-left:auto;font-style:normal;opacity:.45;font-size:13px}
+.btn .s{display:none}
+.btn i.lg{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;color:#fff;font:500 10px/1 "Kanit";font-style:normal}
 .b-soft .btn{border-color:transparent;background:var(--soft)}
 .b-filled .btn{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .b-filled .btn i{box-shadow:0 0 0 1.5px var(--bg)}
@@ -144,7 +149,11 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 /* layouts */
 .l-grid3 .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
 .l-grid3 .grid .item h3{font-size:13px}.l-grid3 .grid .item p{font-size:12px}
-.l-grid3 .grid .btn{min-height:36px;padding:4px 8px;font-size:12px;gap:6px}.l-grid3 .grid .btn em{display:none}
+.l-grid3 .grid{gap:20px 8px}
+.l-grid3 .grid .btn{min-height:40px;padding:4px 7px;font-size:12px;gap:5px;border-radius:10px;justify-content:center}.l-grid3 .grid .btn em,.l-grid3 .grid .btn .l{display:none}.l-grid3 .grid .btn .s{display:inline}
+.l-grid3 .grid .btn i.lg{width:16px;height:16px}
+.l-grid3 .code{font-size:11px;padding:2px 7px}
+.l-grid3 .badge{font-size:10px;padding:1px 7px;top:6px;left:6px}
 .l-list .grid{grid-template-columns:1fr;gap:14px}
 .l-list .grid .item{display:grid;grid-template-columns:104px minmax(0,1fr);gap:2px 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .l-list .grid .ph{grid-row:1/5;margin:0}
@@ -156,17 +165,39 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 .sh-circle .badge{top:4px;left:50%;transform:translateX(-50%)}
 .empty{grid-column:1/-1;text-align:center;padding:56px 16px;color:var(--mute);border:1px dashed var(--line);border-radius:20px;margin-top:30px}
 .empty b{display:block;color:var(--ink);font-weight:400;margin-bottom:4px}
+.intro{margin:20px 4px 0;text-align:center;font-size:13px;color:var(--mute);line-height:1.6}
+.count{margin:-8px 0 14px;text-align:center;font-size:13px;color:var(--mute)}
 footer{margin-top:52px;text-align:center;color:var(--mute);font-size:12px;line-height:1.7}
 footer .disp{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
 </style>
+<p class="intro">ของทุกชิ้นตรงนี้ มิวซื้อเองใช้เองจริง ✦ แตะปุ่มใต้รูปเพื่อไปดูที่ร้านได้เลย</p>
 <section aria-live="polite" id="list"></section>
 <footer><span class="disp" id="sign">with love, Mew ✦</span><span id="foot">บางลิงก์เป็นลิงก์ affiliate อาจได้ค่าคอมเล็กน้อยเมื่อสั่งซื้อ โดยราคาที่จ่ายเท่าเดิม</span></footer>
 </main>
 
 <script>
 {
-const STORE = {"shopee":"#ee4d2d","tiktok shop":"#25f4ee","sephora":"#111111","lazada":"#0f146d","watsons":"#00a0af","eveandboy":"#ff6f91","boots":"#05054b"};
+// สีและข้อความปุ่มของแต่ละร้าน [สี, ตัวอักษรบนโลโก้, ข้อความเต็ม, ข้อความสั้น]
+const STORE = {
+  "shopee": ["#ee4d2d", "S", "ดูใน Shopee", "Shopee"],
+  "tiktok shop": ["#111111", "T", "พิกัด TikTok Shop", "TikTok"],
+  "sephora": ["#111111", "S", "ดูใน Sephora", "Sephora"],
+  "lazada": ["#0f146d", "L", "ดูใน Lazada", "Lazada"],
+  "watsons": ["#00a0af", "W", "ดูใน Watsons", "Watsons"],
+  "eveandboy": ["#ff6f91", "E", "ดูใน EVEANDBOY", "EVEANDBOY"],
+  "boots": ["#05054b", "B", "ดูใน Boots", "Boots"]
+};
+const storeOf = s => { const k = s.toLowerCase(); return STORE[k] || STORE[Object.keys(STORE).find(x => k.startsWith(x))] || ["var(--rose)", s.trim().charAt(0).toUpperCase(), s, s.split(/[\s(]/)[0]]; };
 const ICONS = {tiktok: "icons/tiktok.png", instagram: "icons/instagram.png", lemon8: "icons/lemon8.png"};
+// แอปที่ยังไม่มีรูปโลโก้ ใช้ไอคอนวาดเอง: [สีพื้น, path]
+const SVGI = {
+  youtube: ["#ff0000", "M4 8.5c0-1.4 1-2.5 2.4-2.6C8 5.8 10 5.7 12 5.7s4 .1 5.6.2C19 6 20 7.1 20 8.5v7c0 1.4-1 2.5-2.4 2.6-1.6.1-3.6.2-5.6.2s-4-.1-5.6-.2C5 18 4 16.9 4 15.5zM10.5 9.5v5l4.3-2.5z"],
+  facebook: ["#1877f2", "M13.5 20v-6.5h2.2l.3-2.6h-2.5V9.3c0-.7.2-1.3 1.3-1.3H16V5.7c-.2 0-1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v1.9H8.5v2.6h2.2V20z"],
+  line: ["#06c755", "M12 4.5c-4.4 0-8 2.9-8 6.4 0 3.2 2.8 5.8 6.6 6.3.3.1.6.2.7.4.1.2 0 .5 0 .7l-.1.7c0 .2-.2.8.7.4s4.8-2.8 6.5-4.8c1.2-1.3 1.6-2.4 1.6-3.7 0-3.5-3.6-6.4-8-6.4z"],
+  x: ["#000000", "M5 5h3.8l3.6 4.9L16.6 5H19l-5.4 6.2L19.3 19h-3.8l-3.9-5.3L6.9 19H4.5l5.8-6.6z"],
+  shopee: ["#ee4d2d", "M8 9V8a4 4 0 0 1 8 0v1h2.5l-.9 10.5H6.4L5.5 9zm2 0h4V8a2 2 0 0 0-4 0z"]
+};
+const svgIcon = k => `<svg class="ic" viewBox="0 0 24 24" style="background:${SVGI[k][0]}" aria-hidden="true"><path fill="currentColor" d="${SVGI[k][1]}"/></svg>`;
 const FONTS = {
   vibes: ["Great+Vibes", '400 54px/1.15 "Great Vibes",cursive'],
   pinyon: ["Pinyon+Script", '400 44px/1.25 "Pinyon Script",cursive'],
@@ -185,10 +216,10 @@ const hex = c => /^#[0-9a-f]{6}$/i.test(c || "");
 const $ = id => document.getElementById(id);
 const DAY = (() => { const d = new Date(); return "" + d.getFullYear() + (d.getMonth() + 1) + d.getDate() + d.getHours(); })();
 const bust = p => p + (p.includes("?") ? "&" : "?") + "d=" + DAY;
-const iconKey = (l, u) => Object.keys(ICONS).find(k => (String(l || "") + " " + String(u || "")).toLowerCase().replace(/\s/g, "").includes(k));
+const iconKey = (l, u) => { const t = (String(l || "") + " " + String(u || "")).toLowerCase().replace(/\s/g, ""); return Object.keys(ICONS).find(k => t.includes(k)) || Object.keys(SVGI).find(k => t.includes(k === "x" ? "x.com" : k === "youtube" ? "youtu" : k === "line" ? "line.me" : k)); };
 const split = c => { const [en, ...th] = String(c).split(/\s*·\s*/); return th.length ? [en, th.join(" · ")] : [c, ""]; };
 const slugc = (c, i) => "c" + i;
-let ITEMS = [], CATS = DEF_CATS.slice(), loaded = false, failed = false;
+let ITEMS = [], CATS = DEF_CATS.slice(), loaded = false, failed = false, pick = "all";
 
 const toast = t => { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1800); };
 const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (er) {} a.remove(); return ok; } };
@@ -203,7 +234,7 @@ const applyProfile = p => {
   else $("av").textContent = name.trim().charAt(0).toUpperCase();
   $("soc").innerHTML = (p.socials || []).filter(x => okUrl(x.url)).map(x => {
     const k = iconKey(x.label, x.url);
-    return `<a class="${k ? "has-ic" : ""}${x.sub ? " has-sub" : ""}" href="${esc(x.url)}" rel="noopener">${k ? `<img class="ic" src="${ICONS[k]}" alt="">` : ""}<span class="lb">${esc(x.label)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</a>`;
+    return `<a class="${k ? "has-ic" : ""}${x.sub ? " has-sub" : ""}" href="${esc(x.url)}" rel="noopener">${k ? (ICONS[k] ? `<img class="ic" src="${ICONS[k]}" alt="" width="20" height="20">` : svgIcon(k)) : ""}<span class="lb">${esc(x.label)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</a>`;
   }).join("");
   $("links").innerHTML = (p.links || []).filter(x => x.title && (okUrl(x.url) || /^mailto:[^\s@]+@[^\s@]+$/i.test(x.url || ""))).map(x => `<a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a>`).join("");
   const t = p.theme || {}, r = document.documentElement.style;
@@ -229,18 +260,21 @@ const toItems = arr => (Array.isArray(arr) ? arr : []).map(r => {
 }).filter(i => i.n);
 
 const card = (i, showStar) => {
-  const ph = i.img ? `<img src="${esc(bust(i.img))}" alt="${esc(i.n)}" loading="lazy">` : `<span aria-hidden="true">${esc(i.n.charAt(0))}</span>`;
-  const b = i.links.map(([s, u]) =>
-    `<a class="btn" href="${esc(u)}" rel="noopener"><i style="background:${STORE[s.toLowerCase()] || "var(--rose)"}"></i>${esc(s)}<em>›</em></a>`).join("");
+  const ph = i.img ? `<img src="${esc(bust(i.img))}" alt="${esc(i.n)}" width="600" height="600" loading="lazy" decoding="async">` : `<span aria-hidden="true">${esc(i.n.charAt(0))}</span>`;
+  const b = i.links.map(([s, u]) => {
+    const [col, ch, full, short] = storeOf(s);
+    const label = /^(shopee|tiktok shop)$/i.test(s) ? full : s;
+    return `<a class="btn" href="${esc(u)}" rel="noopener" aria-label="${esc(label)}: ${esc(i.n)}"><i class="lg" style="background:${col}" aria-hidden="true">${esc(ch)}</i><span class="l">${esc(label)}</span><span class="s">${esc(short)}</span><em aria-hidden="true">↗</em></a>`;
+  }).join("");
   return `<article class="item"><div class="ph">${ph}${i.badge ? `<b class="badge">${esc(i.badge)}</b>` : ""}${showStar && i.fav ? `<span class="star" title="ของรัก">★</span>` : ""}</div><h3>${esc(i.n)}</h3>${i.note ? `<p>${esc(i.note)}</p>` : `<p></p>`}${i.code ? `<button class="code" data-code="${esc(i.code)}">โค้ด ${esc(i.code)}</button>` : ""}<div class="btns">${b}</div></article>`;
 };
 const msg = (t, d) => `<div class="empty"><b>${t}</b>${d}</div>`;
 let groups = [];
 const draw = () => {
   const L = $("list");
-  if (failed) { L.innerHTML = msg("โหลดรายการไม่ได้", "ลองรีเฟรชหน้าอีกครั้งนะ"); return; }
-  if (!loaded) { L.innerHTML = msg("กำลังโหลด…", ""); return; }
-  if (!ITEMS.length) { L.innerHTML = msg("กำลังจัดของเข้าชั้น", "อีกนิดเดียว ของที่ใช้จะขึ้นตรงนี้"); return; }
+  if (failed) { L.innerHTML = msg("เน็ตสะดุดนิดนึง", "ลองรีเฟรชหน้าอีกครั้งนะ"); return; }
+  if (!loaded) { L.innerHTML = msg("กำลังโหลดของดี…", ""); return; }
+  if (!ITEMS.length) { L.innerHTML = msg("กำลังจัดของเข้าชั้นอยู่น้า", "อีกนิดเดียว ของที่ใช้จริงจะขึ้นตรงนี้"); return; }
   const t = $("q").value.trim().toLowerCase();
   const rows = ITEMS.filter(i => !t || (i.n + " " + i.note + " " + i.c + " " + i.badge).toLowerCase().includes(t));
   const known = new Set(CATS);
@@ -250,20 +284,18 @@ const draw = () => {
   groups = groups.filter(g => g[1].length);
   $("fav").hidden = !!t || !ITEMS.some(i => i.fav);
   $("rail").innerHTML = ITEMS.filter(i => i.fav).map(i => card(i, false)).join("");
-  $("cats").innerHTML = groups.map(([c, g, id]) => `<button data-id="${id}">${esc(split(c)[0])}<b>${g.length}</b></button>`).join("");
-  if (!rows.length) { L.innerHTML = msg("ไม่เจอของที่ค้นหา", "ลองคำอื่นดูนะ เช่น ชื่อแบรนด์"); return; }
-  L.innerHTML = groups.map(([c, g, id]) => { const [en, th] = split(c); return `<h2 class="sec" id="${id}"><span class="en disp">${esc(en)}</span>${th ? `<span class="th">${esc(th)}</span>` : ""}</h2><div class="grid">${g.map(i => card(i, true)).join("")}</div>`; }).join("");
-  watch();
+  if (pick !== "all" && !groups.some(g => g[2] === pick)) pick = "all";
+  $("cats").innerHTML = `<button data-id="all" aria-pressed="${pick === "all"}" class="${pick === "all" ? "on" : ""}">ทั้งหมด<b>${rows.length}</b></button>` + groups.map(([c, g, id]) => `<button data-id="${id}" aria-pressed="${pick === id}" class="${pick === id ? "on" : ""}">${esc(split(c)[0])}<b>${g.length}</b></button>`).join("");
+  if (!rows.length) { L.innerHTML = msg("หาไม่เจอเลย 🥲", "ลองพิมพ์คำอื่นดูนะ เช่น ชื่อแบรนด์ หรือ บลัช ลิป คิ้ว"); return; }
+  L.innerHTML = groups.filter(g => pick === "all" || g[2] === pick).map(([c, g, id]) => { const [en, th] = split(c); return `<h2 class="sec" id="${id}"><span class="en disp">${esc(en)}</span>${th ? `<span class="th">${esc(th)}</span>` : ""}</h2><div class="grid">${g.map(i => card(i, true)).join("")}</div>`; }).join("");
 };
-let io;
-const setOn = id => { $("cats").querySelectorAll("button").forEach(b => { const on = b.dataset.id === id; b.classList.toggle("on", on); if (on) b.scrollIntoView({block: "nearest", inline: "center", behavior: "smooth"}); }); };
-const watch = () => {
-  if (io) io.disconnect();
-  if (!("IntersectionObserver" in window)) return;
-  io = new IntersectionObserver(es => { const v = es.filter(e => e.isIntersecting); if (v.length) setOn(v[0].target.id); }, {rootMargin: "-140px 0px -60% 0px"});
-  document.querySelectorAll("#list .sec").forEach(s => io.observe(s));
-};
-$("cats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const s = $(b.dataset.id); if (s) s.scrollIntoView({behavior: "smooth", block: "start"}); setOn(b.dataset.id); });
+// แตะหมวด = กรองให้เห็นเฉพาะหมวดนั้น แตะ "ทั้งหมด" = เห็นทุกชิ้น
+$("cats").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  pick = b.dataset.id; draw();
+  const t = document.querySelector(".tools"); if (t.getBoundingClientRect().top <= 1) scrollTo({top: t.offsetTop + 1, behavior: "smooth"});
+  const on = $("cats").querySelector(".on"); if (on) on.scrollIntoView({block: "nearest", inline: "center", behavior: "smooth"});
+});
 $("q").addEventListener("input", draw);
 document.addEventListener("click", async e => { const c = e.target.closest("[data-code]"); if (c) toast(await copy(c.dataset.code) ? "คัดลอกโค้ด " + c.dataset.code + " แล้ว ✓" : "โค้ด: " + c.dataset.code); });
 $("share").addEventListener("click", async () => {
