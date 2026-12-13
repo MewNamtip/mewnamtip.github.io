@@ -29,6 +29,7 @@ h1{margin:0;font-size:24px;line-height:1.1;font-weight:400;letter-spacing:.04em}
 .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .soc a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;font-weight:400;transition:background .2s}
 .soc a:hover{background:var(--soft)}
+.soc .ic{width:20px;height:20px;border-radius:6px;margin-right:7px;flex:none}
 .soc small{color:var(--mute);margin-left:5px;font-size:12px}
 </style>
 <header class="hero">
@@ -90,13 +91,15 @@ const img = u => (u || "").trim();
 const DAY = (() => { const d = new Date(); return "" + d.getFullYear() + (d.getMonth() + 1) + d.getDate() + d.getHours(); })();
 const getJSON = p => fetch(p + "?v=" + Date.now(), {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
+const ICONS = {tiktok: "icons/tiktok.png", instagram: "icons/instagram.png", lemon8: "icons/lemon8.png"};
+const icon = l => { const k = Object.keys(ICONS).find(k => String(l || "").toLowerCase().replace(/\s/g, "").includes(k)); return k ? `<img class="ic" src="${ICONS[k]}" alt="" width="20" height="20">` : ""; };
 const drawHead = p => {
   if (!p) return;
   if (p.name) { $("name").textContent = p.name; document.title = p.name + " ของที่ใช้"; $("av").textContent = p.name.trim().charAt(0); }
   if (p.bio) $("bio").textContent = p.bio;
   if (p.avatar) { $("av").style.backgroundImage = `url("${String(p.avatar).replace(/"/g, "%22")}")`; $("av").textContent = ""; }
   $("soc").innerHTML = (p.socials || []).filter(x => okUrl(x.url))
-    .map(x => `<a href="${esc(x.url)}" rel="noopener">${esc(x.label)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</a>`).join("");
+    .map(x => `<a href="${esc(x.url)}" rel="noopener">${icon(x.label)}${esc(x.label)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</a>`).join("");
 };
 const toItems = arr => (Array.isArray(arr) ? arr : []).map(r => {
   const links = [["Shopee", r.shopee], ["TikTok Shop", r.tiktok]];
