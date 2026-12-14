@@ -151,7 +151,7 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 .item:hover .ph img{transform:scale(1.04)}
 .ph span{font:italic 600 42px "Cormorant Garamond",serif;color:var(--rose)}
 .badge{position:absolute;top:8px;left:8px;padding:2px 9px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:400;letter-spacing:.04em}
-.star{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--gold);font-size:12px;box-shadow:0 2px 6px #0000001a}
+.star{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--rose);box-shadow:0 2px 6px #0000001a;overflow:hidden}
 .item h3{margin:0;font-size:15px;line-height:1.35;font-weight:400;overflow-wrap:anywhere}
 .item p{margin:3px 0 10px;color:var(--mute);font-size:13px;line-height:1.45}
 .code{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin:-4px 0 10px;padding:3px 10px;border:1px dashed var(--rose);border-radius:8px;background:var(--soft);font-size:12px;font-weight:400}
@@ -162,7 +162,8 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 .btn:active{transform:scale(.97)}
 .btn i{width:8px;height:8px;border-radius:50%;flex:none}
 .btn em{margin-left:auto;font-style:normal;opacity:.45;font-size:13px}
-.btn .s{display:none}
+.btn .lgi{width:22px;height:22px;border-radius:6px;flex:none}
+.btns .btn{justify-content:center;gap:8px;font-weight:500}
 .btn i.emo{width:auto;height:auto;border-radius:0;font-style:normal;font-size:15px;line-height:1;background:none}
 .btn i.lg{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;color:#fff;font:500 10px/1 "Kanit";font-style:normal}
 .b-soft .btn{border-color:transparent;background:var(--soft)}
@@ -175,7 +176,8 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 .l-grid3 .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
 .l-grid3 .grid .item h3{font-size:13px}.l-grid3 .grid .item p{font-size:12px}
 .l-grid3 .grid{gap:20px 8px}
-.l-grid3 .grid .btn{min-height:40px;padding:4px 7px;font-size:12px;gap:5px;border-radius:10px;justify-content:center}.l-grid3 .grid .btn em,.l-grid3 .grid .btn .l{display:none}.l-grid3 .grid .btn .s{display:inline}
+.l-grid3 .grid .btn{min-height:42px;padding:4px 6px;font-size:13px;gap:6px;border-radius:12px}
+.l-grid3 .grid .btn .lgi{width:18px;height:18px;border-radius:5px}
 .l-grid3 .grid .btn i.lg{width:16px;height:16px}
 .l-grid3 .code{font-size:11px;padding:2px 7px}
 .l-grid3 .badge{font-size:10px;padding:1px 7px;top:6px;left:6px}
@@ -204,8 +206,8 @@ footer .disp{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
 {
 // สีและข้อความปุ่มของแต่ละร้าน [สี, ตัวอักษรบนโลโก้, ข้อความเต็ม, ข้อความสั้น]
 const STORE = {
-  "shopee": ["#ee4d2d", "🧡", "ดูพิกัดใน Shopee", "Shopee"],
-  "tiktok shop": ["#111111", "♪", "ไปดูใน TikTok Shop", "TikTok"],
+  "shopee": ["#ee4d2d", "icons/shopee.png", "ดูพิกัดใน Shopee", "Shopee"],
+  "tiktok shop": ["#111111", "icons/tiktokshop.png", "ไปดูใน TikTok Shop", "TikTok"],
   "sephora": ["#111111", "S", "ดูใน Sephora", "Sephora"],
   "lazada": ["#0f146d", "L", "ดูใน Lazada", "Lazada"],
   "watsons": ["#00a0af", "W", "ดูใน Watsons", "Watsons"],
@@ -292,9 +294,9 @@ const card = (i, showStar) => {
   const b = i.links.map(([s, u]) => {
     const [col, ch, full, short] = storeOf(s);
     const label = /^(shopee|tiktok shop)$/i.test(s) ? full : s;
-    return `<a class="btn" href="${esc(u)}" rel="noopener" aria-label="${esc(label)}: ${esc(i.n)}">${/^[A-Z]$/.test(ch) ? `<i class="lg" style="background:${col}" aria-hidden="true">${esc(ch)}</i>` : `<i class="emo" style="color:${col}" aria-hidden="true">${ch}</i>`}<span class="l">${esc(label)}</span><span class="s">${esc(short)}</span><em aria-hidden="true">↗</em></a>`;
+    return `<a class="btn" href="${esc(u)}" rel="noopener" aria-label="${esc(label)}: ${esc(i.n)}">${/\.png$/.test(ch) ? `<img class="lgi" src="${ch}" alt="" width="22" height="22">` : `<i class="lg" style="background:${col}" aria-hidden="true">${esc(ch)}</i>`}<span>${esc(short)}</span></a>`;
   }).join("");
-  return `<article class="item"><div class="ph">${ph}${i.badge ? `<b class="badge">${esc(i.badge)}</b>` : ""}${showStar && i.fav ? `<span class="star" title="ของรัก">★</span>` : ""}</div><h3>${esc(i.n)}</h3>${i.note ? `<p>${esc(i.note)}</p>` : `<p></p>`}${i.code ? `<button class="code" data-code="${esc(i.code)}">โค้ด ${esc(i.code)}</button>` : ""}<div class="btns">${b}</div></article>`;
+  return `<article class="item"><div class="ph">${ph}${i.badge ? `<b class="badge">${esc(i.badge)}</b>` : ""}${showStar && i.fav ? `<span class="star" title="ของรัก"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.6 1.1 4.6 2.7h2C14 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg></span>` : ""}</div><h3>${esc(i.n)}</h3>${i.note ? `<p>${esc(i.note)}</p>` : `<p></p>`}${i.code ? `<button class="code" data-code="${esc(i.code)}">โค้ด ${esc(i.code)}</button>` : ""}<div class="btns">${b}</div></article>`;
 };
 const msg = (t, d) => `<div class="empty"><b>${t}</b>${d}</div>`;
 let groups = [];
