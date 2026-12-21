@@ -401,5 +401,57 @@
     "fav": false,
     "badge": "",
     "code": ""
+  },
+  {
+    "category": "Skincare · สกินแคร์",
+    "name": "The Ordinary Glycolic Acid 7% Exfoliating Toner",
+    "image": "images/ordinary-glycolic.jpg",
+    "shopee": "https://s.shopee.co.th/5VXpmpECmo",
+    "tiktok": "",
+    "other_name": "",
+    "other_url": "",
+    "note": "โทนเนอร์สุดจึ้ง ช่วยผลัดเซลล์ผิว ผิวเรียบเนียน สีผิวดูสม่ำเสมอขึ้น",
+    "fav": false,
+    "badge": "",
+    "code": ""
+  },
+  {
+    "category": "Skincare · สกินแคร์",
+    "name": "AMYJANE Soothing Hydra-Repair Mask มาส์กหน้า",
+    "image": "images/amyjane-mask.jpg",
+    "shopee": "https://s.shopee.co.th/LpjdQZ5wK",
+    "tiktok": "",
+    "other_name": "",
+    "other_url": "",
+    "note": "ตัวกู้ผิวของจริง ชุ่มมาก แผ่นนิ่มมาก สมคุณภาพ",
+    "fav": false,
+    "badge": "",
+    "code": ""
+  },
+  {
+    "category": "Skincare · สกินแคร์",
+    "name": "LA GLACE Daily Toner Pads โทนเนอร์แพด 4 สูตร",
+    "image": "images/laglace-pads.jpg",
+    "shopee": "https://s.shopee.co.th/8poHl9dluZ",
+    "tiktok": "",
+    "other_name": "",
+    "other_url": "",
+    "note": "แปะก่อนนอนหรือก่อนแต่งหน้า สีเขียวสำหรับผิวเป็นสิว สีฟ้าเน้นชุ่มชื้น สีขาวผิวแข็งแรง สีเหลืองผิวใส",
+    "fav": false,
+    "badge": "",
+    "code": ""
+  },
+  {
+    "category": "Lips · ลิปสติกและลิปกลอส",
+    "name": "LA GLACE Melted Sundae Lip Click ลิปไอติม",
+    "image": "images/laglace-lip-mew.jpg",
+    "shopee": "https://s.shopee.co.th/8Ks1AMGReE",
+    "tiktok": "",
+    "other_name": "",
+    "other_url": "",
+    "note": "เบอร์ 17 ติดเทา เบอร์ 14 อมน้ำตาล นู้ดหมด สายฝอ (รูปมิวใส่จริง)",
+    "fav": false,
+    "badge": "",
+    "code": ""
   }
 ]
