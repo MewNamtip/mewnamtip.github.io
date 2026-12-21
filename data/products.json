@@ -479,5 +479,44 @@
     "fav": false,
     "badge": "",
     "code": ""
+  },
+  {
+    "category": "Cheeks · บลัชออนและคอนทัวร์",
+    "name": "SEPHORA COLLECTION Blush & Go บลัชเนื้อน้ำ",
+    "image": "images/sephora-blush-go.jpg",
+    "shopee": "",
+    "tiktok": "",
+    "other_name": "Sephora",
+    "other_url": "https://invl.me/clofers",
+    "note": "เกลี่ยง่าย สีชัด เนื้อบางเบาเหมือนน้ำ เนื้อดีมาก ใช้สี 01, 02 และ 04 เลือกสีได้ในหน้าเดียวกัน",
+    "fav": false,
+    "badge": "",
+    "code": ""
+  },
+  {
+    "category": "Base · รองพื้นและแป้ง",
+    "name": "NARS Light Reflecting Foundation",
+    "image": "images/nars-lrf-porto.jpg",
+    "shopee": "",
+    "tiktok": "",
+    "other_name": "Sephora",
+    "other_url": "https://invl.me/clofese",
+    "note": "สี Porto รองพื้นที่ชอบที่สุด ทาแล้วผิวสวย เล่นแสง ไม่แมท ไม่โกลว์เกิน เซมิแมท สวยมาก",
+    "fav": true,
+    "badge": "",
+    "code": ""
+  },
+  {
+    "category": "Tools · อุปกรณ์แต่งหน้า",
+    "name": "ชุดแปรงแต่งหน้า 7 ชิ้น สีน้ำตาล",
+    "image": "images/brush-set-7.jpg",
+    "shopee": "https://s.shopee.co.th/4qI90bUoZU",
+    "tiktok": "",
+    "other_name": "",
+    "other_url": "",
+    "note": "ครบทั้งแปรงแป้ง บลัช คอนทัวร์ และอายแชโดว์",
+    "fav": false,
+    "badge": "",
+    "code": ""
   }
 ]
