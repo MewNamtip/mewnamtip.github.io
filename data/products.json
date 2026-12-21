@@ -323,5 +323,31 @@
     "fav": false,
     "badge": "",
     "code": ""
+  },
+  {
+    "category": "Lips · ลิปสติกและลิปกลอส",
+    "name": "Anastasia Beverly Hills Satin Velvet Lipstick",
+    "image": "images/abh-haze.jpg",
+    "shopee": "",
+    "tiktok": "",
+    "other_name": "Sephora",
+    "other_url": "https://invl.me/clofemw",
+    "note": "สี Haze (Satin)",
+    "fav": false,
+    "badge": "",
+    "code": ""
+  },
+  {
+    "category": "Luxury · แบรนด์ลักชัวรี",
+    "name": "DIOR Glow Maximizer Palette",
+    "image": "images/dior-glow-004.jpg",
+    "shopee": "",
+    "tiktok": "",
+    "other_name": "Sephora",
+    "other_url": "https://invl.me/clofen9",
+    "note": "สี 004 Rose Gold Glow",
+    "fav": false,
+    "badge": "",
+    "code": ""
   }
 ]
