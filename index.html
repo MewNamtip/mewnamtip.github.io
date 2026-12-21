@@ -57,14 +57,21 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 .spark::before,.spark::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .spark::after{transform:scaleX(-1)}
 .tag{margin:14px auto 22px;color:color-mix(in srgb,var(--ink) 68%,var(--bg));font-size:15px;line-height:1.8;max-width:34ch;white-space:pre-line}
-.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.soc a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 1px 3px #0000000a;text-decoration:none;font-size:14px;font-weight:400;transition:background .2s,transform .15s}
+.soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:420px;margin:0 auto}
+.soc a{display:flex;align-items:center;min-width:0;min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 1px 3px #0000000a;text-decoration:none;font-size:14px;font-weight:400;transition:background .2s,transform .15s}
 .soc a:active{transform:scale(.96)}
 .soc a:hover{background:var(--soft)}
 .soc .ic{width:20px;height:20px;border-radius:6px;margin-right:7px;flex:none}
 .soc svg.ic{padding:3px;color:#fff}
-.soc small{color:var(--mute);margin-left:5px;font-size:12px}
-.s-icon .soc{gap:14px}
+.soc small{color:var(--mute);margin-left:5px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soc:not(.x) a.has-sub{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:9px;row-gap:0;align-content:center;padding:6px 14px;border-radius:16px;text-align:left}
+.soc:not(.x) a.has-sub .ic{grid-row:1/3;margin:0;width:26px;height:26px;border-radius:8px}
+.soc:not(.x) a.has-sub .lb{line-height:1.2}
+.soc:not(.x) a.has-sub small{margin:0;line-height:1.3;font-size:11.5px}
+.soc .lb{white-space:nowrap}
+.soc a:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
+.s-icon .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:none}
+.s-icon .soc a.has-sub{display:flex}
 .s-icon .soc a.has-ic{padding:0;border:0;background:none;box-shadow:none;min-height:0;flex-direction:column;font-size:11px;color:var(--mute);gap:5px;min-width:56px}
 .s-icon .soc a.has-ic .ic{width:46px;height:46px;border-radius:14px;margin:0;box-shadow:0 4px 12px #0000001a}
 .s-icon .soc a.has-ic small{display:block;margin:0;font-size:11px;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -100,19 +107,17 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 <style>
 .browse{margin-top:30px}
 .browse[hidden]{display:none}
-.clist{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
-.clist button{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:10px 14px;border:0;border-top:1px solid var(--line);background:none;text-align:left;transition:background .2s}
-.clist button:first-child{border-top:0}
-.clist button:hover,.clist button:active{background:var(--soft)}
-.clist .th{width:56px;height:56px;border-radius:14px;background:#fff center/cover;border:1px solid var(--line);flex:none;display:grid;place-items:center;color:var(--gold);font-size:22px}
-.clist .tx{flex:1;display:flex;flex-direction:column;line-height:1.3}
-.clist .tx b{font-weight:500;font-size:16px}
-.clist .tx small{color:var(--mute);font-size:13px;margin-top:2px}
-.clist .n{color:var(--mute);font-size:13px}
-.clist .chev{color:var(--mute);font-size:22px;line-height:1;margin-left:2px}
+.clist{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:2px 20px 8px;scroll-snap-type:x proximity;scrollbar-width:none}
+.clist::-webkit-scrollbar{display:none}
+.clist button{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;border:0;background:none;scroll-snap-align:start;transition:transform .15s}
+.clist button:active{transform:scale(.96)}
+.clist .th{width:92px;height:92px;border-radius:22px;background:#fff center/cover;border:1px solid var(--line);box-shadow:0 6px 16px #0000000d;display:grid;place-items:center;transition:box-shadow .2s,border-color .2s}
+.clist button.on .th{border:2px solid var(--rose);box-shadow:0 0 0 3px color-mix(in srgb,var(--rose) 25%,transparent)}
+.clist b{font-weight:500;font-size:13px;line-height:1.2;text-align:center}
+.clist small{color:var(--mute);font-size:11px;margin-top:-5px}
 </style>
 <section class="browse" id="browse" hidden aria-labelledby="brT">
-  <h2 class="sec" id="brT"><span class="en disp">Shop my picks</span><span class="th">เลือกดูตามหมวดได้เลย</span></h2>
+  <h2 class="sec" id="brT"><span class="en disp">Shop my picks</span><span class="th">แตะรูปเพื่อดูของในหมวดนั้น</span></h2>
   <div class="clist" id="clist"></div>
 </section>
 
@@ -317,8 +322,8 @@ const draw = () => {
   const favs = ITEMS.filter(i => i.fav), thumb = arr => { const f = arr.find(i => i.img); return f ? `style="background-image:url('${esc(bust(f.img))}')"` : ""; };
   const allG = CATS.map((c, k) => [c, ITEMS.filter(i => i.c === c), slugc(c, k)]).filter(g => g[1].length);
   $("browse").hidden = !!t;
-  $("clist").innerHTML = allG.map(([c, g, id]) => { const [en, th] = split(c); return `<button data-id="${id}"><span class="th" ${thumb(g)}></span><span class="tx"><b>${esc(en)}</b>${th ? `<small>${esc(th)}</small>` : ""}</span><span class="n">${g.length}</span><span class="chev" aria-hidden="true">›</span></button>`; }).join("")
-    + (favs.length ? `<button data-id="fav"><span class="th" ${thumb(favs)}></span><span class="tx"><b>All-time Favorites</b><small>ของรักที่หยิบมาใช้ซ้ำบ่อยที่สุด</small></span><span class="n">${favs.length}</span><span class="chev" aria-hidden="true">›</span></button>` : "");
+  const tile = (id, label, arr) => `<button data-id="${id}" class="${pick === id ? "on" : ""}" aria-pressed="${pick === id}"><span class="th" ${thumb(arr)}></span><b>${esc(label)}</b><small>${arr.length} ชิ้น</small></button>`;
+  $("clist").innerHTML = (favs.length ? tile("fav", "♡ Favorites", favs) : "") + allG.map(([c, g, id]) => tile(id, split(c)[0], g)).join("");
   if (pick === "fav") groups = [["All-time Favorites · ของรักที่หยิบมาใช้ซ้ำบ่อยที่สุด", rows.filter(i => i.fav), "fav"]].filter(g => g[1].length);
   if (pick !== "all" && !groups.some(g => g[2] === pick)) pick = "all";
   $("cats").innerHTML = `<button data-id="all" aria-pressed="${pick === "all"}" class="${pick === "all" ? "on" : ""}">ทั้งหมด<b>${rows.length}</b></button>` + (ITEMS.some(i => i.fav) && !t ? `<button data-id="fav" aria-pressed="${pick === "fav"}" class="${pick === "fav" ? "on" : ""}">♡ Favorites<b>${ITEMS.filter(i => i.fav).length}</b></button>` : "") + groups.filter(g => g[2] !== "fav").map(([c, g, id]) => `<button data-id="${id}" aria-pressed="${pick === id}" class="${pick === id ? "on" : ""}">${esc(split(c)[0])}<b>${g.length}</b></button>`).join("");
