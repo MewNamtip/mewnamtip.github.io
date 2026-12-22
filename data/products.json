@@ -570,5 +570,44 @@
     "fav": false,
     "badge": "",
     "code": ""
+  },
+  {
+    "category": "Fit & Wellness · ฟิตแบบมิว",
+    "name": "ACTIVEGIRL FreeFlow กางเกงวิ่ง ผ่าข้างแหวกสูง",
+    "image": "images/activegirl-freeflow.jpg",
+    "shopee": "https://s.shopee.co.th/7KzVZGjQow",
+    "tiktok": "https://vt.tiktok.com/ZS9apdQoBGs5b-Iq7D4/",
+    "other_name": "",
+    "other_url": "",
+    "note": "กางเกงวิ่งตัวโปรด ผ้าบางเบา ใส่สบาย มีกระเป๋าหลังกับซับใน มีหลายสี เลือกสีกับไซซ์ในหน้าร้าน",
+    "fav": false,
+    "badge": "",
+    "code": ""
+  },
+  {
+    "category": "Skincare · สกินแคร์",
+    "name": "Jergens Oil-Infused Moisturizer Shea Butter 496 มล.",
+    "image": "images/jergens-shea.jpg",
+    "shopee": "",
+    "tiktok": "https://vt.tiktok.com/ZS9apdV2uyUnL-KPGB5/",
+    "other_name": "",
+    "other_url": "",
+    "note": "ครีมทาตัวที่ใช้อยู่ กลิ่นหอม ผิวนุ่ม ขวดใหญ่ใช้ได้นาน เลือกสูตรในหน้าร้าน",
+    "fav": false,
+    "badge": "",
+    "code": ""
+  },
+  {
+    "category": "Lifestyle · ของใช้ชิ้นเล็กที่ทำให้แต่ละวันดีขึ้น",
+    "name": "GoChek Ultra S25 ไมค์ไร้สาย",
+    "image": "images/gochek-s25.jpg",
+    "shopee": "https://s.shopee.co.th/1qeZ17W33n",
+    "tiktok": "https://vt.tiktok.com/ZS9apdAEVpufp-ep2Fd/",
+    "other_name": "",
+    "other_url": "",
+    "note": "ไมค์ที่มิวใช้ถ่ายคลิป เสียงชัด ตัดเสียงรบกวน ต่อมือถือได้เลย มีแบบไมค์ 1 ตัวและ 2 ตัวให้เลือก",
+    "fav": false,
+    "badge": "",
+    "code": ""
   }
 ]
