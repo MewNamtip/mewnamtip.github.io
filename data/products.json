@@ -531,5 +531,44 @@
     "fav": false,
     "badge": "",
     "code": ""
+  },
+  {
+    "category": "Fit & Wellness · ฟิตแบบมิว",
+    "name": "MS Pea Protein Isolate โปรตีนพืช ถั่วลันเตา",
+    "image": "images/ms-pea-protein.jpg",
+    "shopee": "https://s.shopee.co.th/9KkZwDDIwA",
+    "tiktok": "https://vt.tiktok.com/ZS9aperPjWEnq-AczeQ/",
+    "other_name": "",
+    "other_url": "",
+    "note": "กินมาเป็นปีแล้ว ราคาถูกมากกก โปรตีนพืช คนแพ้เวย์ก็กินได้ โปรตีน 27g ต่อเสิร์ฟ (ตามฉลาก) มีหลายรสให้เลือกในหน้าร้าน",
+    "fav": true,
+    "badge": "กินมา 1 ปี",
+    "code": ""
+  },
+  {
+    "category": "Fit & Wellness · ฟิตแบบมิว",
+    "name": "137 ดีกรี นมอัลมอนด์ โปรตีนสูง สูตรดั้งเดิม 1L",
+    "image": "images/137-almond-milk.jpg",
+    "shopee": "https://s.shopee.co.th/2qX6CQXb5i",
+    "tiktok": "",
+    "other_name": "Shopee 1 กล่อง",
+    "other_url": "https://s.shopee.co.th/8fUt9Bk3TY",
+    "note": "นมที่กินประจำ โปรตีนจุก ๆ 61g ต่อกล่อง (ตามฉลาก) ไม่เหม็นเขียว ปุ่ม Shopee = แพ็ก 4 กล่อง คุ้มกว่า",
+    "fav": false,
+    "badge": "",
+    "code": ""
+  },
+  {
+    "category": "Fashion · เสื้อผ้า กระเป๋า รองเท้า และเครื่องประดับ",
+    "name": "บอดี้สูทเกาะอก สายถอดได้ สีดำ",
+    "image": "images/bodysuit-black.jpg",
+    "shopee": "https://s.shopee.co.th/907jXuESaf",
+    "tiktok": "https://vt.tiktok.com/ZS9apeAcWctuj-xwFV4/",
+    "other_name": "",
+    "other_url": "",
+    "note": "ตัวแม่สีดำที่ใส่บ่อย รัดหุ่นเนียน ใส่เดี่ยวหรือซ้อนใต้เสื้อก็สวย (Shopee กับ TikTok เป็นคนละยี่ห้อ ทรงคล้ายกัน)",
+    "fav": false,
+    "badge": "",
+    "code": ""
   }
 ]
