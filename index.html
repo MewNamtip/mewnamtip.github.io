@@ -107,13 +107,13 @@ h1{margin:0;font:var(--namefont);text-transform:var(--nameca);letter-spacing:var
 <style>
 .browse{margin-top:30px}
 .browse[hidden]{display:none}
-.clist{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:2px 20px 8px;scroll-snap-type:x proximity;scrollbar-width:none}
+.clist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;padding:2px 0 8px}
 .clist::-webkit-scrollbar{display:none}
-.clist button{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;border:0;background:none;scroll-snap-align:start;transition:transform .15s}
+.clist button{min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;border:0;background:none;scroll-snap-align:start;transition:transform .15s}
 .clist button:active{transform:scale(.96)}
-.clist .th{width:92px;height:92px;border-radius:22px;background:#fff center/cover;border:1px solid var(--line);box-shadow:0 6px 16px #0000000d;display:grid;place-items:center;transition:box-shadow .2s,border-color .2s}
+.clist .th{width:100%;aspect-ratio:1;height:auto;border-radius:20px;background:#fff center/cover;border:1px solid var(--line);box-shadow:0 6px 16px #0000000d;display:grid;place-items:center;transition:box-shadow .2s,border-color .2s}
 .clist button.on .th{border:2px solid var(--rose);box-shadow:0 0 0 3px color-mix(in srgb,var(--rose) 25%,transparent)}
-.clist b{font-weight:500;font-size:13px;line-height:1.2;text-align:center}
+.clist b{font-weight:500;font-size:12.5px;overflow-wrap:anywhere;line-height:1.2;text-align:center}
 .clist small{color:var(--mute);font-size:11px;margin-top:-5px}
 </style>
 <section class="browse" id="browse" hidden aria-labelledby="brT">
@@ -322,8 +322,9 @@ const draw = () => {
   const favs = ITEMS.filter(i => i.fav), thumb = arr => { const f = arr.find(i => i.img); return f ? `style="background-image:url('${esc(bust(f.img))}')"` : ""; };
   const allG = CATS.map((c, k) => [c, ITEMS.filter(i => i.c === c), slugc(c, k)]).filter(g => g[1].length);
   $("browse").hidden = !!t;
-  const tile = (id, label, arr) => `<button data-id="${id}" class="${pick === id ? "on" : ""}" aria-pressed="${pick === id}"><span class="th" ${thumb(arr)}></span><b>${esc(label)}</b><small>${arr.length} ชิ้น</small></button>`;
-  $("clist").innerHTML = (favs.length ? tile("fav", "♡ Favorites", favs) : "") + allG.map(([c, g, id]) => tile(id, split(c)[0], g)).join("");
+  const COV = (window.PROFILE && PROFILE.covers) || {}, cov = c => COV[c] ? `style="background-image:url('${esc(bust(COV[c]))}')"` : "";
+  const tile = (id, label, arr, c) => `<button data-id="${id}" class="${pick === id ? "on" : ""}" aria-pressed="${pick === id}"><span class="th" ${(c && cov(c)) || thumb(arr)}></span><b>${esc(label)}</b><small>${arr.length} ชิ้น</small></button>`;
+  $("clist").innerHTML = (favs.length ? tile("fav", "♡ Favorites", favs) : "") + allG.map(([c, g, id]) => tile(id, split(c)[0], g, c)).join("");
   if (pick === "fav") groups = [["All-time Favorites · ของรักที่หยิบมาใช้ซ้ำบ่อยที่สุด", rows.filter(i => i.fav), "fav"]].filter(g => g[1].length);
   if (pick !== "all" && !groups.some(g => g[2] === pick)) pick = "all";
   $("cats").innerHTML = `<button data-id="all" aria-pressed="${pick === "all"}" class="${pick === "all" ? "on" : ""}">ทั้งหมด<b>${rows.length}</b></button>` + (ITEMS.some(i => i.fav) && !t ? `<button data-id="fav" aria-pressed="${pick === "fav"}" class="${pick === "fav" ? "on" : ""}">♡ Favorites<b>${ITEMS.filter(i => i.fav).length}</b></button>` : "") + groups.filter(g => g[2] !== "fav").map(([c, g, id]) => `<button data-id="${id}" aria-pressed="${pick === id}" class="${pick === id ? "on" : ""}">${esc(split(c)[0])}<b>${g.length}</b></button>`).join("");
@@ -360,7 +361,7 @@ $("top").addEventListener("click", () => scrollTo({top: 0, behavior: "smooth"}))
 addEventListener("scroll", () => $("top").classList.toggle("on", scrollY > 700), {passive: true});
 draw();
 Promise.all([getJSON("data/profile.json").catch(() => ({})), getJSON("data/products.json")])
-  .then(([p, items]) => { applyProfile(p); ITEMS = toItems(items); loaded = true; draw(); })
+  .then(([p, items]) => { window.PROFILE = p; applyProfile(p); ITEMS = toItems(items); loaded = true; draw(); })
   .catch(() => { failed = true; draw(); });
 }
 </script>
