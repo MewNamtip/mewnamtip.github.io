@@ -68,5 +68,9 @@
       "url": "mailto:namtip.ysr@gmail.com"
     }
   ],
-  "sign": "with love, Mew ✦"
+  "sign": "with love, Mew ✦",
+  "covers": {
+    "Base · รองพื้นและแป้ง": "images/beauty-cover.jpg",
+    "Fit & Wellness · ฟิตแบบมิว": "images/fit-cover.jpg"
+  }
 }
