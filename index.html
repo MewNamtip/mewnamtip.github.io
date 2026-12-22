@@ -219,7 +219,7 @@ const STORE = {
   "eveandboy": ["#ff6f91", "E", "ดูใน EVEANDBOY", "EVEANDBOY"],
   "boots": ["#05054b", "B", "ดูใน Boots", "Boots"]
 };
-const storeOf = s => { const k = s.toLowerCase(); return STORE[k] || STORE[Object.keys(STORE).find(x => k.startsWith(x))] || ["var(--rose)", s.trim().charAt(0).toUpperCase(), s, s.split(/[\s(]/)[0]]; };
+const storeOf = s => { const k = s.toLowerCase(); const pk = Object.keys(STORE).find(x => k.startsWith(x)); return STORE[k] || (pk && [STORE[pk][0], STORE[pk][1], s.trim(), s.trim()]) || ["var(--rose)", s.trim().charAt(0).toUpperCase(), s, s.split(/[\s(]/)[0]]; };
 const ICONS = {tiktok: "icons/tiktok.png", instagram: "icons/instagram.png", lemon8: "icons/lemon8.png", line: "icons/line.png"};
 // แอปที่ยังไม่มีรูปโลโก้ ใช้ไอคอนวาดเอง: [สีพื้น, path]
 const SVGI = {
